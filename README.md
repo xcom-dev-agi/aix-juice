@@ -41,3 +41,15 @@ instead of them:
 - [MTEB](https://github.com/embeddings-benchmark/mteb) & [BEIR](https://github.com/beir-cellar/beir)
   — retrieval/multi-task evaluation methodology references.
 - [Zenodo](https://zenodo.org/communities/xcom) — our evidence receipt standard (DOI 10.5281/zenodo.25227796).
+
+<!-- leaderboard:start -->
+## Results matrix (auto-generated)
+
+| Arm | n | Result | Model |
+|---|---|---|---|
+| B | 6 | 4/6 | glm-5.3-flash:cloud |
+| C | 6 | 4/6 | glm-5.3-flash:cloud |
+| D | 6 | 4/6 | glm-5.3-flash:cloud |
+
+*Generated from results/*.json receipts; every cell traces to a committed JSON receipt under results/.*
+<!-- leaderboard:end -->
