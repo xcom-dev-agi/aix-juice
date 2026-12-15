@@ -1,0 +1,47 @@
+# Auto-rendered results matrix: every receipts/*.json update regenerates the
+# leaderboard table in README. The table IS the evidence summary.
+name: leaderboard
+on:
+  push:
+    paths: ["results/**", ".github/workflows/leaderboard.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render results matrix into README
+        run: |
+          python3 - <<'PY'
+          import json, glob, datetime
+          rows=[]
+          for p in sorted(glob.glob("results/*.json")):
+              d=json.load(open(p))
+              # accept both {arm:...,pass2:...} and {arm:...,score:...} shapes
+              arm=d.get("arm") or d.get("label") or "?"
+              n=d.get("n","?")
+              m=d.get("pass2") or d.get("pass_2") or d.get("score")
+              denom=d.get("n") or d.get("count") or ""
+              val=f"{m}/{denom}" if isinstance(m,int) and denom else m
+              rows.append((arm, n, val, d.get("model","")))
+          tbl=["| Arm | n | Result | Model |","|---|---|---|---|"]
+          for a,n,m,mo in rows: tbl.append(f"| {a} | {n} | {m} | {mo} |")
+          block="<!-- leaderboard:start -->\n## Results matrix (auto-generated)\n\n" + "\n".join(tbl) + "\n\n*Generated from results/*.json receipts; every cell traces to a committed JSON receipt under results/.*\n<!-- leaderboard:end -->"
+          s=open("README.md").read()
+          if "<!-- leaderboard:start -->" in s:
+              import re
+              s=re.sub(r"<!-- leaderboard:start -->.*?<!-- leaderboard:end -->", block, s, flags=re.S)
+          else:
+              s=s.rstrip()+"\n\n"+block
+          open("README.md","w").write(s)
+          print("rendered", len(rows), "rows")
+          PY
+      - name: Commit rendered table
+        run: |
+          git config user.email info@xcom.dev
+          git config user.name "P.W. Oldenburger (XCOM)"
+          git add README.md
+          git diff --cached --quiet || git commit -q -m "leaderboard: auto-render from results receipts"
+          git push
