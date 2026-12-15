@@ -1,5 +1,7 @@
 # AIX Juice — Model-Agnostic Intelligence Augmentation
 
+[![verify-pack](https://github.com/jedi-xcom-dev/gh-aix-juice/actions/workflows/verify-pack.yml/badge.svg)](https://github.com/jedi-xcom-dev/gh-aix-juice/actions/workflows/verify-pack.yml)
+
 AIX Juice is a persistent, model-independent intelligence layer measured against a fixed
 baseline ladder (A0–A5). The central question: **can persistent intelligence, memory and
 context optimization make an existing foundation model *more effective* while using fewer

@@ -1,0 +1,30 @@
+# Receipt-verification CI: proves the evidence pack is intact + signed on every change.
+# Exposes only the verification steps — never how the pack is produced.
+name: verify-pack
+on:
+  push:
+    paths: ["docs/**", ".github/workflows/verify-pack.yml"]
+  pull_request:
+    paths: ["docs/**"]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify manifest signatures (gpg)
+        run: |
+          cd docs
+          gpg --import PUBLIC-SIGNING-KEY.asc
+          gpg --verify SHA256SUMS.sig SHA256SUMS
+          gpg --verify INDEX.md.sig INDEX.md
+      - name: Hash-verify every file (sha256sum -c)
+        run: |
+          cd docs
+          sha256sum -c SHA256SUMS
+      - name: Verify preregistration lock (protocol sha16)
+        run: |
+          SHA=$(sha256sum protocols/longmemeval-protocol-v1.md | cut -c1-16)
+          echo "locked sha16: $SHA"
+          echo "$SHA" | grep -q "d1f8449e41c64cf7"   # preregistered hash-lock
