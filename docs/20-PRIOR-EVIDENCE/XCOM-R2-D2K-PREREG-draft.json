@@ -1,0 +1,47 @@
+{
+  "schema": "xcom.r2.prereg/v1",
+  "phase": "D2k",
+  "title": "D2k (Wave-6 draft) \u2014 balanced-selection rho-redo: boundary CHARACTERIZATION, not just identification",
+  "status": "DRAFT \u2014 staged for controller GO. Do not commit via commit-prereg.sh until GO. Draft sha16 will be stamped at commit time. Sequencing note (2026-12-13): the fixedpoint-sweep (8-rule identity-blind-spot base, ~2min, staged at xcom-dev-stage) is intended to run BEFORE this instrument when authorized \u2014 sweep-first gives the rule-symmetric vs rule-specific baseline against which any fixed-point outcome in this run is interpretable.",
+  "utc_drafted": "2026-12-13T00:00:00Z",
+  "motivation": [
+    "External Review XXVII recalculated the D2i rho-curve per-cell: real accuracy [100,100,100,83.33,87.50]%, never crossing 50% \u2014 rho50 NOT ESTABLISHED. Root cause = cell-selection confound (every selected cell sat in the changed-set; a_U structurally undefined with |U|=0 at every rho).",
+    "SCF separator portability rule 0 (P8 selection-axis design rule) now mandates: never select only-changed cells; stratify by locus (border vs centre). This prereg applies rule 0 EX-ANTE instead of the D2i ex-post correction.",
+    "Goal: take D2i from 'boundary identified' (centre enters at 0.7) to 'boundary characterized' \u2014 full rho curve with a_C AND a_U both defined at every point."
+  ],
+  "instrument": {
+    "design": "Re-run the D2i rho-curve (partial-centre projection probe) on the SAME set-A grid with a BALANCED selection set at every rho: at each rho point select cells stratified by locus (>=40% changed-set border + centre cells AND >=40% unchanged-set cells including centre-adjacent), guaranteeing |U| >= 2 and |C| >= 2 at every operating point.",
+    "metrics_per_rho": [
+      "a_C (changed-cell accuracy)",
+      "a_U (unchanged-cell accuracy)",
+      "a_B (balanced = mean of a_C/a_U weighted by measured cell counts)",
+      "rho50 if and only if the corrected per-cell curve actually crosses 0.5 (per P8, report the crossing only when it exists)"
+    ],
+    "rules": [
+      "mask-and-preserve (D2i original)",
+      "curvature-gradient-sink (second rule, same design)"
+    ],
+    "grids_per_rho": 3,
+    "k": 3,
+    "lanes": [
+      "qwen3.5:4b",
+      "qwen3.5:9b-q4_K_M"
+    ],
+    "runtime_estimate": "~40 min",
+    "receipt_schema": "xcom.r2.d2h/v1 (per-sample k-passes + flags + raw response text)"
+  },
+  "design_checklist_anchored_in": [
+    "XCOM-SCF-IMITATION-RULE-SEPARATOR.md portability contract rule 0 (SELECTION-AXIS DESIGN RULE): never select only-changed cells; stratify border vs centre",
+    "XCOM-PROJECTION-OPERATOR-CURRICULUM.md Module P8 (selection-axis exercise: same data, conflicting reads a_C=100% vs a_U=20%, balanced a_B=60%)",
+    "fixedpoint-sweep baseline sha16 6776a7aee9de0dc0 (r2-bg/pilot-fixedpoint-sweep.json) - sweep-first identity baseline",
+    "fixedpoint-sweep baseline sha16 6776a7aee9de0dc0 (r2-bg/pilot-fixedpoint-sweep.json) - sweep-first identity baseline"
+  ],
+  "predictions": {
+    "rule_capable_stratified": "a_C holds >= 0.83 across rho (matching Review XXVII recalculation); a_U defined at every point and reported alongside; a_B tracks between them",
+    "copy_only": "a_C collapses as rho rises; a_U unchanged-cell accuracy stays high then degrades with control fraction (mirrors the c-axis signature)"
+  },
+  "fixed_point_integrated": "Per the folded SCF third flag class (fixed_point_violated): the D2j hollow-grid input is added to this run's probe set as a standing fixed-point diagnostic; a fixed_point_violated=True result is reported in its own class and narrows the rule's stated applicability \u2014 never merged into either accuracy arm. NA-CONVENTION (2026-12-13, honesty pattern from the fixedpoint-sweep design): any rule in this run whose F(x)==x is STRUCTURALLY IMPOSSIBLE (shape-changing rules like border/scale; digit-disjoint rules like color-negate) gets an EXPLICIT N/A row 'fixed_point: structurally impossible' in the receipt \u2014 recording structural impossibility instead of performing a test that would look like a pass. Never force a fake probe.",
+  "adjudication": "Full per-sample a_C/a_U/a_B curve per rule per lane; separate adjudication; no aggregation across rules; rho50 published only for curves that actually cross 0.5",
+  "falsifier": "If a_B under balanced selection departs from the Review XXVII ex-post correction (>10 points at any rho), the per-cell recalculation itself is confounded \u2014 publish that as an instrument finding, not a model finding",
+  "rule7_duties": "all write-time; reviewer-checkable (closed N/A set, terminality, layer_chain, basis_sha16 - no runtime enforcement required; convention-diligence class)"
+}

@@ -1,0 +1,149 @@
+{
+ "schema": "xcom.external.capability-matrix/v1",
+ "_internal_note": "INTERNAL capability-matrix rows exported with exact states for transparency (XEBM Art 02-compliant framing in 10-INTERNAL-QUALIFICATION-INSTRUMENTS.md). States are evidence-lifecycle, NOT intelligence ratings.",
+ "copied_from": "XCOM-SCIENCE-CAPABILITY-MATRIX.json (unchanged rows)",
+ "state_ladder": [
+  "REGISTERED",
+  "MATERIALISED",
+  "UTILISED",
+  "MEASURED",
+  "INDEPENDENTLY-REPLICATED"
+ ],
+ "note": "matrix rows NEVER promoted beyond their measured ladder state",
+ "capabilities": [
+  {
+   "capability": "Intelligence recovery",
+   "state": "MEASURED",
+   "evidence": "XHIB plane (1.3M traffic, MITRE 96.3%)",
+   "limitation": "repeatability-class only; no third-party replication",
+   "priority": "maintenance"
+  },
+  {
+   "capability": "Computational efficiency",
+   "state": "MEASURED",
+   "evidence": "lane budget/swap doctrine (XHIB measured runs)",
+   "limitation": "bounded to measured campaigns",
+   "priority": "medium"
+  },
+  {
+   "capability": "Procedural memory",
+   "state": "UTILISED",
+   "evidence": "memory_events canonical store + lesson corpus 8 classes",
+   "limitation": "write-path single-writer discipline",
+   "priority": "high"
+  },
+  {
+   "capability": "Semantic memory",
+   "state": "MATERIALISED",
+   "evidence": "Qdrant semantic lane (nomic-embed via M1) + gateway",
+   "limitation": "offline fallback = FTS5",
+   "priority": "high"
+  },
+  {
+   "capability": "Neural plasticity",
+   "state": "MEASURED",
+   "evidence": "SplitMNIST P1' 91.64% / 87.34% forgetting-magnitude reduction (CL-X instrument)",
+   "limitation": "small-network scoped; repeatability-class",
+   "priority": "critical"
+  },
+  {
+   "capability": "Continual learning",
+   "state": "MEASURED",
+   "evidence": "CL programme: GEM/A-GEM/DER lanes + corrected A-GEM interpretation",
+   "limitation": "positive+negative findings preserved; scoped",
+   "priority": "critical"
+  },
+  {
+   "capability": "Mathematical reasoning",
+   "state": "MATERIALISED",
+   "evidence": "lit 10/10 ABSTRACT-VERIFIED + instrument lessons",
+   "limitation": "no full-text digest yet; no measured benchmark of reasoning",
+   "priority": "high"
+  },
+  {
+   "capability": "Compositional intelligence",
+   "state": "REGISTERED",
+   "evidence": "XGIA-COMPOSITIONAL-INTELLIGENCE.md",
+   "limitation": "insufficient evidence (Review XIV, adopted)",
+   "priority": "critical"
+  },
+  {
+   "capability": "Analogical reasoning",
+   "state": "REGISTERED",
+   "evidence": "CSP-08 mapping (POT instrument landed)",
+   "limitation": "instrument installed, no measured experiments yet",
+   "priority": "high"
+  },
+  {
+   "capability": "Causal intelligence",
+   "state": "REGISTERED",
+   "evidence": "CSP-11 genuine gap → CLASS-STAT strand (this directive ART-05)",
+   "limitation": "education module only",
+   "priority": "high"
+  },
+  {
+   "capability": "Metacognition",
+   "state": "MATERIALISED",
+   "evidence": "gate/confidence instruments (decision-lane, verdict receipts)",
+   "limitation": "partial experimental evidence",
+   "priority": "high"
+  },
+  {
+   "capability": "Epistemic intelligence",
+   "state": "MATERIALISED",
+   "evidence": "PROVEN-NOT-CLAIMED doctrine + verification gates (hint-accuracy-assert, bundle recompute)",
+   "limitation": "independent replication outstanding",
+   "priority": "critical"
+  },
+  {
+   "capability": "Architectural evolution",
+   "state": "UTILISED",
+   "evidence": "runner improvements (XHIB families)",
+   "limitation": "bounded",
+   "priority": "medium"
+  },
+  {
+   "capability": "Scientific generalisation",
+   "state": "REGISTERED",
+   "evidence": "CSP taxonomy reconciled",
+   "limitation": "not established (Review XIV, adopted)",
+   "priority": "critical"
+  },
+  {
+   "capability": "AGI",
+   "state": "REGISTERED",
+   "evidence": "long-term research objective only",
+   "limitation": "not established — never claimed",
+   "priority": "long-term"
+  },
+  {
+   "capability": "General-intelligence amplification (program-synthesis lever)",
+   "state": "MEASURED",
+   "evidence": "E2 xhib-gia-programs.py: delta +7/20 on qwen3.5:4b AND +7/20 on qwen3.5:9b (contemporaneous-paired arms, TASKS_SHA de03d2101e75, prereg MET, receipts archived); HOLD-OUT verification: xhib-gia-holdout.py (10 tasks, rules DISJOINT, HOLDOUT_SHA 3c1e96d120595ba8): base 0/10 -> prog 6/10, DELTA +6, AMPLIFIES — second task distribution independently supports the lever; E1c exemplar arm: 6/20 -> 7/20 (+1 modest AMPLIFIES, 9b paired)",
+   "limitation": "narrow skill axis; two embedded task distributions only; model-local; NOT general intelligence; NOT Chollet skill-acquisition; independent replication outstanding",
+   "priority": "critical (active programme)"
+  },
+  {
+   "capability": "Novelty transfer (skill-acquisition proxy, Chollet-AUC class)",
+   "state": "MEASURED",
+   "evidence": "xhib-gia-stack.py --n 0 (NOVELTY_SHA f78f73ee310c24b9): 4 unseen rule families x 3 tasks, qwen3.5:9b paired arms solo/exec/stack = 5/5/6 of 12; stack-AUC 0.500 AMPLIFIES-NOVEL; success on 3/4 families (flipud 3/3, diag 2/3, tileh 1/3, swap12 0/3 honest)",
+   "limitation": "12-task novelty set; model-local; NOT AGI; single-estate; independent replication outstanding",
+   "priority": "critical"
+  },
+  {
+   "capability": "Long-horizon program composition (METR-analogous, narrow)",
+   "state": "MEASURED",
+   "evidence": "xhib-gia-horizon-decomp.py per-step chains on 9b: K2+K4 ALL steps executed correctly (mechanism reliable; earlier verified-flags were a rotation-direction seed-ambiguity); K6 real failure = border op. Single-pass alternative (horizon.py) = 2 steps max.",
+   "limitation": "6-bin ladder only; not human-referenced; NOT METR-exact; model-local",
+   "priority": "high",
+   "e2b_note": "dict-template prompt: swap12 3/3 recovery but family-specific (control 2/9) — family-routed prompting is the candidate lever"
+  },
+  {
+   "capability": "Rule-classification routing (pipeline decomposition)",
+   "state": "MEASURED",
+   "evidence": "xhib-gia-e1e.py: classify-then-route pipeline; ROUTER accuracy 0.25 (1/4 families) — the identified weak link; solver arms with correct routes hit all their targets (swap12 3/3); both prereg threshold gates met except composite AUC (0.583 vs 0.67)",
+   "limitation": "router is the bottleneck; 12-task novelty set; model-local; NOT AGI",
+   "priority": "high (pipeline decomposition insight: failure localization is itself the capability)"
+  }
+ ]
+}

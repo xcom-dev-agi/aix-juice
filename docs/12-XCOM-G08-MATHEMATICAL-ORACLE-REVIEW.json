@@ -1,0 +1,17 @@
+{
+  "schema": "xcom.external.g08-oracle-review/v1",
+  "utc": "2026-12-14T15:00:00Z",
+  "review": "XXXVI",
+  "construct_state": {"label": "empirical correctness propensity (answer-dependent, evaluation-time diagnostic)", "verdict": "PRESERVED — matches Review XXXV reclassification; never presented as calibrated epistemic intelligence or deployable confidence"},
+  "verdict_label_reconciliation": {
+    "HYBRID-CALIBRATED": "APPEARS in some internal summaries — mislabelled: hybrid extractor metrics are correctness-propensity aggregates on a 20-item in-house bank; 'calibrated' overstates instrument scope. RETIRED from future summaries",
+    "HYBRID-IMPROVED": "APPEARS in some internal summaries — mislabelled: no matched baseline-vs-hybrid arm pairing exists for a causal 'improved' claim; improvement statements restricted to absolute within-arm deltas with resource denominators. RETIRED"
+  },
+  "answer_oracle_taxonomy (Art 12, binding for successor spec)": {
+    "forbidden": "unrestricted substring acceptance (class: '43' accepts '143'/'438'/'543' fragments); sign stripping (e.g. -7 vs 7 collapse)",
+    "required_classes": ["exact integer", "signed number (sign significant)", "approximate real (stated tolerance band)", "value+unit (unit must match or be equivalent-normalised)", "categorical (case/alias map per criterion)", "symbolic expression (normalised per criterion, or exact)"],
+    "implementation": "per-question acceptance criteria frozen in the bank manifest BEFORE runs; oracle code separate from solver; oracle digests recorded in receipts"
+  },
+  "current_bank_state": "in-house 20-item bank uses simplified matching in places (last-line answer scan + numeric coercion); successor runs adopt the Art-12 taxonomy; existing receipts preserved as exploratory (no reclassification of numbers)",
+  "confidence_semantics": "confs are model-emitted 0-100 integers across k samples; aggregation = mode/mean per receipt; no transformation into probability language beyond the propensity label"
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "xcom.g08.conf-calib/v1",
+ "variant": "scale-injected-t0.7",
+ "run": 1,
+ "acc_pct": 87.5,
+ "pbar": 1.0,
+ "root_brier_pct": 35.36,
+ "distinct_confs": 1,
+ "rows": [
+  {
+   "id": "j1",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j2",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j3",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j4",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j5",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j6",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j7",
+   "ok": true,
+   "conf": 100
+  },
+  {
+   "id": "j8",
+   "ok": false,
+   "conf": 100
+  }
+ ],
+ "utc": "2026-12-14T00:15:27Z"
+}

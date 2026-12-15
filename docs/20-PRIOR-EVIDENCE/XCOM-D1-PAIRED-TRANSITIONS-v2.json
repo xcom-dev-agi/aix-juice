@@ -1,0 +1,24 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "claim_id": "XCOM-D1-PAIRED-TRANSITIONS-002",
+  "class": "POST-HOC-PAIRED-DIAGNOSTIC — RETRACTION SUCCESSOR (MD-XLI Art 05)",
+  "layer_chain": {
+    "prev_receipt": "XCOM-D1-PAIRED-TRANSITIONS-001 (XCOM-D1-PAIRED-TRANSITIONS.json)",
+    "reason": "Art 05 retraction: the drift_signal claim 'a valid-instrument re-run could only confirm, not soften' was UNSUPPORTED — direction of measurement bias unknown; nothing downstream may digest-cite the predecessor except via this chain link (terminality clause)"
+  },
+  "derived_utc": "2026-12-13T12:10Z",
+  "unchanged": {
+    "note": "ALL raw observations, transition matrix, per-task rows and headline from claim 001 are PRESERVED VERBATIM by reference (they are measurement, not interpretation)",
+    "aggregate_ratio": 0.1667,
+    "item_retention": 0.0,
+    "matrix_RR_LL_NR_NN": [0, 6, 1, 3]
+  },
+  "retracted": {
+    "old_text": "drift_signal: \"strong negative: zero item retention under the confounded (under-stating) instrument; a valid-instrument re-run could only confirm, not soften, the not-retained conclusion IF the immediate receipt remains the S0 basis\"",
+    "why": "bias direction is UNKNOWN: the retest used a different model tag (q4_K_M), a different prompt regime, and a code-writing surface; any of these could bias item retention upward or downward. Monotonicity was asserted without evidence."
+  },
+  "replacement_interpretation": "measured negative STANDS for the (v1-instrument, 2026-12-12→13) pairing; future-instrument outcomes are genuinely OPEN until the MD-XXXIX Art 07(c) v2 instrument (spec 040f272ceb48445a) runs under controller GO — it measures BOTH arms (retention-isolated + reference-assisted) and re-anchors S0 with a fresh acquisition receipt",
+  "h_invert_classification": "NEW-success candidate (reacquisition class CANDIDATE — not confirmed acquisition of a procedure; a single observed new solve does not distinguish reacquisition from surface/luck effects)",
+  "registry_sync": "MPR row XCOM-R2-D1-RETENTION-001 receipt fields UNCHANGED (aggregate + item numbers were always measured); only the interpretation narrative is superseded by this file"
+}

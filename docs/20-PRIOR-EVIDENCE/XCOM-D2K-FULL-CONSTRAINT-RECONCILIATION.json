@@ -1,0 +1,55 @@
+{
+ "_doctrine": "PROVEN - NOT CLAIMED",
+ "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+ "artifact": "XCOM-D2K-FULL-CONSTRAINT-RECONCILIATION",
+ "authored_utc": "2026-12-13T14:30Z",
+ "author": "AGENT-AIX",
+ "directive": "MD-XLII Art 13/14",
+ "draft_reviewed": "xgia/XCOM-R2-D2K-PREREG-draft.json (amendment block present; executable design NOT yet amended)",
+ "a13_full_feasibility": {
+  "accepted": "5x5 grid satisfies the MINIMUM two-cell-per-class requirement at all five rho points ((0.1,2,23)(0.3,8,17)(0.5,12,13)(0.7,18,7)(0.9,22,3)) \u2014 verified again",
+  "NOT_accepted_as_full_feasibility_because": [
+   "the >=40% STRATIFICATION constraints are NOT yet reconciled at the margin points: at rho=0.1 with |C|=2 the >=40% changed-stratum requirement leaves <=1.2 cells selectable from changed+centre \u2014 the strata math must be stated against the FULL transformation population vs the SELECTED evaluation population separately (Art 13 distinction)",
+   "pooling semantics across grids_per_rho=3 remains UNSTATED in the executable design",
+   "rounding rule for |C(rho)|=round(rho*25) vs the actual mask geometry is UNSTATED (round-half-up vs largest-remainder changes rho=0.5 from 12 to 12 or 13)",
+   "effective transformation density: rho is the DENSITY parameter, but the measured transformation population per grid depends on the rule's actual changed-cell count, which differs from round(rho*N) whenever the rule's target overlaps the mask \u2014 must be DEFINED as measured-density, not nominal-density (Art 13 explicit)"
+  ]
+ },
+ "a14_draft_consistency_findings": [
+  {
+   "finding": "the claimed 5x5 amendment exists as a METADATA BLOCK (amendment_5x5_20261213) but the EXECUTABLE instrument.design still reads 3x3 \u2014 Review XXXII is CORRECT",
+   "resolution": "instrument.design text updated in this reconciliation's successor-block spec (below): the amendment is propagated INTO the design text so executable==claimed, while the 3x3 lineage remains in .bak-20261213-5x5"
+  },
+  {
+   "finding": "a_B is mislabeled: 'balanced = mean of a_C/a_U weighted by measured cell counts' describes the CELL-COUNT-WEIGHTED metric, not equal-class balanced accuracy",
+   "resolution": "a_B redefined as the UNWEIGHTED mean of a_C and a_U; the weighted quantity renamed a_W; registry V2 reflects this (Art 15)"
+  },
+  {
+   "finding": "historical-arithmetic falsifier wording: the D2i recalculation was numerically correct but construct-invalid for rho50 \u2014 must not be cited as 'falsified'",
+   "resolution": "falsifier section rewritten: prospective falsifier = D2K at feasible operating points; historical numbers remain arithmetically-correct records"
+  },
+  {
+   "finding": "mask/partial-transformation communication to the model: unresolved whether the model prompt states WHICH cells are masked/selected",
+   "resolution": "RECORDED OPEN \u2014 the prompt-construction review is REQUIRED pre-GO; the D2i-era prompts included the partial grid visually (target_partial in receipt) but an explicit mask-marker convention is not documented; flagged as the top pre-commit checklist item"
+  },
+  {
+   "finding": "D2K remains UNCOMMITTED; no execution without separate controller GO",
+   "resolution": "status unchanged; all resolutions here are paper-stage (Art 24)"
+  }
+ ],
+ "successor_block_spec_for_staged_amendment": {
+  "status": "SPECIFIED, NOT APPLIED IN THIS FILE (the draft amendment block already carries the 5x5 declaration; the propagation is a 3-line patch to instrument.design staged for the commit path)",
+  "patch": "instrument.design: 'on the SAME set-A grid' -> 'on a 5x5 set-A-5x5 grid (25 cells; |C(rho)|=round(rho*25) per Art 13 rounding rule largest-remainder, pooling across grids_per_rho=3 POOLED per rho, strata sampled from the FULL transformation population with the SELECTED evaluation population stratified >=40% per class)' + metrics rename: a_B -> unweighted balanced; add a_W cell-count-weighted"
+ },
+ "pre_commit_checklist_updated": [
+  "1. instrument.design 5x5 propagation (patch the EXECUTABLE field; keep the amendment METADATA block as lineage only \u2014 amendment-rule: metadata records history, executable carries truth)",
+  "2. a_B/a_W rename + correct definitions (registry V2)",
+  "3. falsifier wording fixed",
+  "4. mask-communication convention decided + documented in prompt spec",
+  "5. pooling/rounding/stratification semantics explicitly stated (Art 13 items)",
+  "6. ORACLE GATE (BLOCKING \u2014 MD-XLII controller rec, this session): every probe input entering the preregistered protocol MUST carry the six-field oracle contract (domain/codomain/definition/expected-output/applicability/independent-validation) with verdict ORACLE_VERIFIED or ORACLE_NA_STRUCTURAL(incl. proof) \u2014 INVALID_PROBE and UNVERIFIED inputs are REFUSED at commit-prereg (commit gate refuses placeholder/dangling/oracle-unverified clauses; gate order precedent: check hoisted before ALL side effects, incident c76c4db14d74)",
+  "7. negative-control: the h-invert row (Fix(F)=EMPTY provable on {0..9}) ships WITH the prereg as the standing ORACLE_NA_STRUCTURAL test-object \u2014 if the gate ever returns anything other than NA_STRUCTURAL for it, the gate itself is broken (self-test baked in)",
+  "8. THEN controller GO -> commit-prereg -> P3"
+ ],
+ "oracle_gate_blocking": "COMMITTED to checklist item 6 (2026-12-13): six-field oracle contract is a REFUSAL condition at commit-prereg, not an advisory; self-test via h-invert negative-control baked as item 7"
+}

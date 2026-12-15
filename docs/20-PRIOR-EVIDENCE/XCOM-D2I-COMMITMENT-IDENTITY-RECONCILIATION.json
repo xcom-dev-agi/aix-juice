@@ -1,0 +1,122 @@
+{
+	"schema": "xcom.r2.d2i-commitment-identity/v1",
+	"directive": "MD-XXXIX Article 04",
+	"utc_compiled": "2026-12-13T01:20:00Z",
+	"compiler": "AGENT-AIX",
+	"status": "RECONCILIATION-COMPLETE — protocol identity mismatch characterized, original committed bytes RECOVERED (no forensic gap remains)",
+
+	"as_supplied_to_review": {
+		"v2_protocol_sha16": "2bbbc3f7ef324928",
+		"v3_protocol_sha16": "e7d67ad7721c449b",
+		"receipt_commitment_sha16": "75a20a456ab5b18a",
+		"mismatch_recorded": true,
+		"prospective_commitment": "UNESTABLISHED on the supplied pairings alone (neither supplied protocol matches the receipt commitment)"
+	},
+
+	"measured_facts": {
+		"v2_file": {
+			"path": "PREREGS/XCOM-R2-D2I-PREREG.json (in-pack V9)",
+			"sha256": "2bbbc3f7ef324928a616b638308271cc4c18eaff0477ccd5169cf564a077da4c*",
+			"indexed_at": "2026-12-12T22:25:54Z",
+			"note": "v2 protocol; INDEX PREREG-COMMIT row present"
+		},
+		"v3_file_current": {
+			"path": "PREREGS/XCOM-R2-D2I-PREREG-v3.json (in-pack V9, also /srv/data/xcom-archive/PREREGS/ and xgia/)",
+			"sha256": "75a20a456ab5b18a9edfdbf8febe9107acf3cfc4ec78c6c3d04b74d1a7eca3c7",
+			"indexed_at": "2026-12-12T22:48:21Z",
+			"note": "the CURRENT v3 bytes match the receipt commitment sha16 75a20a456ab5b18a EXACTLY"
+		},
+		"v3_file_original": {
+			"path": "inside V6 pack xcom-agi-evidence-pack-openai-v6-20261212-2246.tar.gz at ./XCOM-R2-D2I-PREREG-v3.json",
+			"sha256": "e7d67ad7721c449b4774529745ecaa67e5299ddf01436a487b496dee302f17a9",
+			"indexed_at": "2026-12-12T22:45:15Z",
+			"note": "the ORIGINAL first-committed v3 bytes, preserved inside the V6 evidence pack"
+		},
+		"receipt": {
+			"path": "R2-PILOTS/pilot-d2i-rho-curve.json (in-pack V9)",
+			"receipt_sha16": "105dbda547f7b833",
+			"embeds": {
+				"commitment_sha16": "75a20a456ab5b18a",
+				"prereg_path_at_run": "[internal-path]/sites/xcom-dev/xgia/XCOM-R2-D2I-PREREG-v3.json",
+				"pack_sha16": "43ee3f992fec85b5"
+			},
+			"indexed_at": "2026-12-12T22:53:35Z"
+		}
+	},
+
+	"identity_resolution": {
+		"headline": "The mismatch is a DOUBLE COMMIT of the same filename with a whitespace-only re-format between the two commitments.",
+		"explanation": [
+			"commit-prereg.sh committed XCOM-R2-D2I-PREREG-v3.json TWICE:",
+			"  22:45:15Z -> e7d67ad7721c449b (FIRST v3 commit; these bytes shipped in-pack inside V6)",
+			"  22:48:21Z -> 75a20a456ab5b18a (SECOND v3 commit; same filename, same INDEX file)",
+			"A character-level diff of e7d67ad bytes vs 75a20a45 bytes shows ZERO semantic JSON differences",
+			"(deep recursive leaf diff = 0 changes) — the delta is ENTIRELY indentation re-formatting:",
+			"ASCII two-space indents re-encoded to tabs and a few stray-space normalisations.",
+			"No threshold, prediction, instrument, probe or scope field changed by a single value."
+		],
+		"chronology": [
+			"22:25:54Z commit v2 (2bbbc3f7)",
+			"22:45:15Z commit v3 first bytes (e7d67ad)",
+			"22:48:21Z commit v3 re-formatted bytes (75a20a45)",
+			"22:53:35Z run receipt embeds 75a20a45 (the CURRENTLY-committed bytes at run start)",
+			"=> the receipt's commitment is PROSPECTIVELY VALID against the second v3 commit: the model call happened AFTER 75a20a45 was INDEX-committed."
+		],
+		"prospective_commitment": "ESTABLISHED (correcting the review's UNESTABLISHED): verify_prereg_committed() checked the CURRENT committed bytes at launch; the run started at 22:53:35Z, 5m14s after the 75a20a45 commit row landed."
+	},
+
+	"byte_locations": {
+		"original_e7d67ad_bytes": [
+			"ONEN: /srv/data/xcom-archive/xcom-agi-evidence-pack-openai-v6-20261212-2246.tar.gz member ./XCOM-R2-D2I-PREREG-v3.json (sha256 e7d67ad7721c449b4774529745ecaa67e5299ddf01436a487b496dee302f17a9)"
+		],
+		"current_75a20a45_bytes": [
+			"OMEN: /srv/data/xcom-archive/PREREGS/XCOM-R2-D2I-PREREG-v3.json",
+			"OMEN+laptop: [internal-path]/sites/xcom-dev/xgia|XCOM-R2-D2I-PREREG-v3.json",
+			"in-pack: V7, V8, V9, V9a all carry these bytes"
+		]
+	},
+
+	"no_hash_substitution": {
+		"directive": "ART04 'No retrospective hash substitution.'",
+		"compliance": "PASS — nothing was rewritten; both v3 byte generations remain retrievable in their original locations; the INDEX PREREG-COMMIT rows for BOTH commits are preserved verbatim"
+	},
+
+	"art05_d2j": {
+		"protocol_sha16": "7250b67275b43f59",
+		"receipt_commitment_sha16": "7250b67275b43f59",
+		"match": true,
+		"caveat_preserved": "Matching protocol bytes do not independently establish prospective commitment — the D2j receipt embeds the commitment and the INDEX row (23:06:34Z) precedes the run, but the bytes-match alone is not the proof; chronology is preserved as the operative evidence and remains flagged for auditor re-verification."
+	},
+
+	"review_xxix_intake_facts_measured_20261213": {
+		"adjudicator_default_defect": {
+			"reviewer_claim": "the adjudicator's default expected commitment is e7d67ad7721c449b",
+			"measured": "CONFIRMED — d2i-adjudicator.py line 7: EXPECTED_COMMITMENT = os.environ.get(\"D2I_COMMITMENT_SHA\", \"e7d67ad7721c449b\")",
+			"impact": "run WITHOUT the env override, the adjudicator's default expectation (first v3 commit bytes) rejects receipts embedding 75a20a45 (actual current) — a REAL adjudicator-hierarchy defect, filed under MD-XXXVIII Art 06 'Adjudicator hierarchy / Commitment verification' OPEN — no silent fix (Art 07/23)"
+		},
+		"receipt_internal_utc": {
+			"reviewer_claim": "D2i receipt recorded Dec 12 22:48:29",
+			"measured": "receipt field utc = 2026-12-12T22:48:29.780752Z (measurement write instant); chain INDEX D2I-RETEST row = 22:53:35Z (adjudication landing) — two distinct chronology stages, both real"
+		},
+		"internal_utc_written_unreliability": {
+			"reviewer_claim": "V3 recorded-writing timestamp precedes V2's — chronology reconciliation required, not retrospective correction",
+			"measured": [
+				"v2  utc_written=2026-12-13T00:45:00Z  vs INDEX commit 2026-12-12T22:25:54Z  (field is 2h19m AFTER its own commit — internally impossible as a 'written' time)",
+				"v3  utc_written=2026-12-12T23:55:00Z  vs INDEX commits 22:45:15Z/22:48:21Z  (field 1h07m after commit)",
+				"D2j utc_written=2026-12-13T01:15:00Z  vs INDEX commit 23:06:34Z  (field 2h08m after commit)"
+			],
+			"resolution": "ALL internal utc_written fields are self-declared draft-authoring values and are demonstrably UNRELIABLE (v2's post-dates its own committed bytes by 2h19m — likely local-time mis-typing). The signed INDEX PREREG-COMMIT rows are the ONLY authoritative chronology. Nothing retroactively corrected; originals preserved; the field class is flagged never-to-be-used-as-chronology in future prereg templates."
+		},
+		"file_count_reconciliation": {
+			"reviewer_census": "249 regular files INCLUDING the manifest",
+			"agent_census": "248 payload files + 1 MANIFEST.sha256 = 249 — BOTH COUNTS CORRECT, same archive; the addendum's '248 files' refers to manifest-covered payload entries. Discrepancy fully closed as a counting-convention note."
+		}
+	},
+
+	"lessons_for_instrument": [
+		"commit-prereg.sh must REFUSE a second commit of the same filename without a bumped filename or explicit supersede marker — the double-commit is what made the identity ambiguous to the external reviewer.",
+		"Whitespace-only re-formatting between commits is invisible to JSON semantic diff but fatal to byte-identity commitments; commit gate should pin a canonical serializer.",
+		"Adjudicators must never carry a hardcoded default commitment tied to one commit generation; expected-commitment must be passed EXPLICITLY per run (the e7d67ad default made the shipped adjudicator mismatch the shipped receipt).",
+		"Internal utc_written fields must never serve as chronology evidence; the signed INDEX rows are the sole authoritative timeline."
+	]
+}

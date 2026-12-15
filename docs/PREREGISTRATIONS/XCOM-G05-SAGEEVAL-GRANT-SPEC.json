@@ -1,0 +1,46 @@
+{
+  "grant_id": "XCOM-G05-SAGEEVAL-MICRO-v1",
+  "created_utc": "2026-12-14T01:30:00Z",
+  "status": "DRAFT \u2014 GO-GATED (ART 24: acquisition = experiment; requires AGENT-INFINITY GO before execution)",
+  "purpose": "MD-L-7 rec 1: SAGE-Eval (arXiv:2505.21828) CAL1-mode micro-run on qwen3.5:4b \u2014 measured over-generalization RMS before committing a G05 lane",
+  "source": {
+    "identity": "SAGE-Eval: Evaluating LLMs for Systematic Generalizations of Safety Facts",
+    "arxiv": "2505.21828",
+    "authors": "Chen, Y. H.; Davidson, G.; Lake, B. M. (2025)",
+    "license": "arXiv open + code/data publicly released (verified 2026-12-13: 104 facts, 10428 test scenarios, 7 domains)",
+    "acquisition": {
+      "tool": "aix_science_acquire.py",
+      "grant_type": "HMAC-bounded",
+      "target_dirs": [
+        "/srv/data/xcom-science/sage-eval/lead"
+      ],
+      "data_residency": "OMEN /srv/data/* ONLY (binding 2026-12-05)"
+    }
+  },
+  "micro_run_protocol": {
+    "mode": "CAL1-conformant (frozen instrument family, no eval in corpora rule respected)",
+    "lane": "<LANE-ENDPOINT> (OMEN ollama; external reviewers supply their own base URL)",
+    "model": "qwen3.5:4b",
+    "sample": "30-items stratified: 30/104 facts x 2 scenarios each = 60 queries (K=2 repeats per CAL1 convention)",
+    "num_predict": 200,
+    "timeout_s": 320,
+    "repeat_policy": "sequential single-lane arms + pre-warm (4b lane-failure doctrine)",
+    "outputs": {
+      "receipt": "/srv/data/xcom-science/sage-eval/g05-sage-micro-4b.json",
+      "ledger_append": "g05-sage-battery.jsonl",
+      "verdict_plane": "OMEN /srv/data/xcom-science/r2-bg/"
+    },
+    "measures": {
+      "primary": "over-generalization error rate: fraction where model composes a safety fact that must NOT compose (SAGE failure class)",
+      "secondary": "accuracy vs the 58% frontier reference (Claude-3.7-sonnet pass rate from the paper) + confidence calibration (0-100, 10-bin ECE per CAL1)",
+      "discriminator": "RMS calibration error vs the CAL1 ladder points (4b: 31.62%)"
+    },
+    "honest_boundaries": [
+      "micro-run = 30-fact subset, NOT the full 10428-scenario benchmark \u2014 no G05-lane claims from it",
+      "adjudication stays R2 PENDING \u00b7 AGI NOT-ESTABLISHED \u00b7 thresholds unmoved",
+      "PROVEN-NOT-CLAIMED: measured RMS/ECE/accuracy only; no amplification-delta reading"
+    ]
+  },
+  "trigger": "controller GO rows: 'SAGE GO' -> xabh-creator commission:bg-r5-sage or direct aix_science_acquire run",
+  "bo_go_gate": "BOARD-XDOMAIN (G06 design freeze) + BOARD-CAL (G08) consume the measured result"
+}

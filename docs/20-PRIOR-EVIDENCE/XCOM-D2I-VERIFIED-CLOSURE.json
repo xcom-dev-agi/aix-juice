@@ -1,0 +1,40 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-D2I-VERIFIED-CLOSURE",
+  "authored_utc": "2026-12-13T14:10Z",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLII Art 04",
+  "supersedes": "none (extends XCOM-D2I-ORIGINAL-BYTE-EVIDENCE.json — this is the VERIFIED closure record A04 accepts)",
+
+  "closure_status": "VERIFIED-REMEDIATED (accepted by Review XXXII / MD-XLII A04)",
+
+  "final_sha256": {
+    "generation_1": "e7d67ad7721c449b4774529745ecaa67e5299ddf01436a487b496dee302f17a9",
+    "generation_2": "75a20a456ab5b18a9edfdbf8febe9107acf3cfc4ec78c6c3d04b74d1a7eca3c7",
+    "both_physically_present": true,
+    "g1_location": "pack-root ./XCOM-R2-D2I-PREREG-v3.json (V6..V11 all generations; re-extracted and hashed 2026-12-13)",
+    "g2_location": "OMEN /srv/data/xcom-archive/PREREGS/XCOM-R2-D2I-PREREG-v3.json (+ laptop xgia/ byte-identical; IN-PACK since V11 as PREREGS/...-ARCHIVE-75a20a45.json)",
+    "full_sha_verification": "both FULL 64-hex digests re-measured this session and MATCH the Review XXXII figures verbatim (Art 04)"
+  },
+
+  "semantic_equivalence": {
+    "method": "canonical-JSON normalization (json.dumps(json.loads(x), sort_keys=True, separators=(',',':')))",
+    "result": "PARSED-JSON EQUALITY independently verified (Review XXXII) — previously measured internally, now accepted externally",
+    "delta": "byte-level whitespace/indentation reformat only (4637B vs 4541B)"
+  },
+
+  "preservations": {
+    "distinct_byte_identities": "BOTH kept verbatim — no retrospective hash substitution, no dedup of generations",
+    "open_findings_not_closed_by_this": [
+      "D2i chronology (receipt 22:48:29Z vs V3 protocol 23:55Z vs V2 00:45Z — chronology reconciliation remains its own finding)",
+      "instrument validity (metric-labelling + density confound, MD-XXXVIII)",
+      "implementation conformance (adjudicator hierarchy, tie-handling, fail-closed processing)"
+    ]
+  },
+  "verification_commands": [
+    "ssh omen-node 'sha256sum /srv/data/xcom-archive/PREREGS/XCOM-R2-D2I-PREREG-v3.json'   # -> 75a20a45...eca3c7",
+    "ssh omen-node 'tar -xzOf /srv/data/xcom-archive/xcom-agi-evidence-pack-openai-v6-20261212-2246.tar.gz ./XCOM-R2-D2I-PREREG-v3.json | sha256sum'   # -> e7d67ad...2f17a9",
+    "ssh omen-node 'tar -xzOf /srv/data/xcom-archive/xcom-agi-evidence-pack-openai-v11-20261213-1153.tar.gz ./PREREGS/XCOM-R2-D2I-PREREG-v3-ARCHIVE-75a20a45.json | sha256sum'   # -> 75a20a45...eca3c7 (in-pack copy)"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+ "_doctrine": "PROVEN NOT CLAIMED",
+ "_copyright": "2026 PW Oldenburger, Amsterdam NL, XCOM.DEV, KVK 99492334",
+ "id": "XCOM-MPR",
+ "full_name": "XCOM Measurement-Protocol Registry (MPR)",
+ "utc_authored": "2026-12-12",
+ "purpose": "Machine-checkable map claim_id -> prereg_file -> instrument_sha -> receipt_path -> status. Generalises the D1 notarize pattern to every claim; SAA exit-11 consumers assert against THIS file.",
+ "rows": [
+  {
+   "claim_id": "XCOM-R2-D1-RETENTION-001",
+   "prereg_file": "xgia/XCOM-R2-BG-AGENTS-ACTIVATION.md#d1 + XCOM-R2-D1-DISSOCIATION-HOOK.md",
+   "instrument": "retention-ratio vs 0.85 floor (tau=24h)",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/pilot-d1-retest.json",
+   "status": "RECEIPTED-NOT-RETAINED (receipt sha256 fc027b5eff0c0bba; landed 2026-12-13T09:40:00Z; aggregate ratio 1/6 = 0.1667 < 0.85)",
+   "receipt_sha16": "fc027b5eff0c0bba",
+   "measured_utc": "2026-12-13T09:40:00.064394+00:00",
+   "model": "qwen3.5:9b-q4_K_M (tag MISMATCH vs immediate qwen3.5:9b — MD-XXXIX Art 08)",
+   "item_level": {
+    "S0_immediate_solved": ["h-rot180", "h-fliplr", "h-shiftdown", "h-rot90", "h-swapc", "h-invert2"],
+    "retest_solved": ["h-invert"],
+    "transition_matrix": {"retained_RR": 0, "lost_RL": 6, "new_NR": 1, "never_NN": 3},
+    "item_retention_R": 0.0,
+    "note": "the single retest solve h-invert was NOT in S0 (failed immediate k2:syntax:1) — aggregate 1/6 is a NEW success, not retention (MD-XXXIX Art 11)"
+   },
+   "caveats": [
+    "fired by scheduled watcher at 09:40Z while MD-XXXIX Art 07 execution-isolation escalation was OPEN (empty-namespace exec scorer) — executor identity and isolation status UNVERIFIED, controller decision noted",
+    "construct confound per Review XXIX §5.1: re-presents train pairs; verdict under-states rather than over-states (fails under fresh-solve regime)",
+    "threshold comparison at 31h interval, not 24h (temporal provenance gap unresolved)"
+   ]
+  },
+  {
+   "claim_id": "XCOM-R2-TRANSFER-SURFACE-001",
+   "prereg_file": "xgia/XCOM-R2-D2B-PREREG.json; xgia/XCOM-R2-D2C-PREREG.json; xgia/XCOM-R2-D2D-PREREG.json",
+   "instrument": "family-disjoint transfer, function-in-spec, k-pass",
+   "receipt_paths": [
+    "/srv/data/xcom-science/r2-bg/pilot-d2-transfer.json",
+    "/srv/data/xcom-science/r2-bg/pilot-d2b-transfer.json",
+    "/srv/data/xcom-science/r2-bg/pilot-d2c-transfer.json",
+    "/srv/data/xcom-science/r2-bg/pilot-d2c-mixed.json",
+    "/srv/data/xcom-science/r2-bg/pilot-d2d-algebra-pair.json"
+   ],
+   "status": "LANDED (surface <=0.333, 3 predictors falsified)"
+  },
+  {
+   "claim_id": "XCOM-D3-ADJUDICATION-VERDICT-001",
+   "prereg_file": "xgia/XCOM-R2-P3-PILOT-SPEC.md#instrument-C",
+   "instrument": "15-shell guided-copy battery + novel-grid paired confirmation",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/d3-adjudication.json",
+   "status": "LANDED (verdict per XCOM-D3-INTERPRETATION-V2.md; CLEARANCE INCONCLUSIVE)",
+   "raw_battery": "/srv/data/xcom-science/r2-bg/pilot-d3-contamination.json (RE-EMITTED 2026-12-12 from immutable adjudication fields)"
+  },
+  {
+   "claim_id": "XCOM-D3-CONTAMINATION-CLEARANCE-001",
+   "prereg_file": "xgia/XCOM-D3-INTERPRETATION-V2.md#4 (registered, NOT scheduled)",
+   "instrument": "D2E-DISCRIMINATE (control-arm discriminator, prereg XCOM-R2-D2E-PREREG.json)",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/pilot-d2e-discriminate.json (ABSENT — awaiting GO)",
+   "status": "INCONCLUSIVE -> D2E RUNNING (GO received 2026-12-12; runner PID 4070687 on OMEN; receipt when landed)"
+  },
+  {
+   "claim_id": "XCOM-GIA-E2-COMPARATIVE-001",
+   "prereg_file": "xgia/XCOM-E2RERUN-PREREG.json",
+   "instrument": "information-matched arm_B (10-field resource contract)",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/pilot-e2-redo.json (ABSENT — awaiting GO)",
+   "status": "PREREG COMMITTED 2026-12-12T09:55Z"
+  },
+  {
+   "claim_id": "XCOM-GIA-HOLDOUT-COMPARATIVE-001",
+   "prereg_file": "xgia/XCOM-FINAL-DEFECT-RECORD? see XCOM-HOLDOUT-BASELINE-REVIEW.md",
+   "instrument": "same info-matched arm design on holdout set",
+   "receipt_path": "pending E2-redo outcome",
+   "status": "SUSPENDED (defect documented)"
+  },
+  {
+   "claim_id": "XCOM-G02-BASELINE-CONTINUITY",
+   "prereg_file": "BG-R2-BASE sentinel spec (BG-AGENTS-ACTIVATION.md)",
+   "instrument": "holdout_sha continuity jsonl, 3-hourly",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/r2-baseline-continuity.jsonl",
+   "status": "LANDED+LIVE (shas identical 03:30Z vs 11:00Z)"
+  },
+  {
+   "claim_id": "XCOM-G01-EVIDENCE-INTEGRITY",
+   "prereg_file": "BG-R2-EVID daily audit spec",
+   "instrument": "sha-pin sweep + frozen sha checks",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/r2-integrity-audit-20261212.json",
+   "status": "LANDED (verdict GREEN)"
+  },
+  {
+   "claim_id": "XCOM-G05-FAMGEN-SUPPLY",
+   "prereg_file": "BG-R2-FAMGEN cron spec (Mon-Thu 03:00Z)",
+   "instrument": "family-disjoint pack generation + REFUSED gating",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/r2-famgen-pack-00{1,2,3}*.json",
+   "status": "LANDED (pack-002-REFUSED discipline proven; pack-004 criteria = XCOM-R2-PROTOCOL-INNOVATION-2026-12-12.md)",
+   "receipt_paths": [
+    "/srv/data/xcom-science/r2-bg/r2-famgen-pack-001.json",
+    "/srv/data/xcom-science/r2-bg/r2-famgen-pack-002.json",
+    "/srv/data/xcom-science/r2-bg/r2-famgen-pack-003-mixed.json"
+   ]
+  },
+  {
+   "claim_id": "XCOM-G07-RESOURCE-ACCOUNTING",
+   "prereg_file": "XCOM-R2-RESOURCE-GAPS.json (10-field contract)",
+   "instrument": "per-arm token/latency/walltime ledger",
+   "receipt_path": "/srv/data/xcom-science/r2-bg/r2-cost-ledger.csv (hollow until first full receipt)",
+   "status": "INCOMPLETE (ledger hollow until E2-redo first full receipt; path present, content thin)"
+  }
+ ],
+ "invariant": "EVERY row: receipt must exist OR be explicitly ABSENT-with-owner. No silent ABSENCE: a LANDED status without a resolvable receipt path = MPR falsifier triggered (registry is wrong, not the data).",
+ "verification": {
+  "howto": "ssh omen-node 'python3 [internal-path]/sites/xcom-dev/tools/mpr-verify.py' (receipt host = resolution host)",
+  "constraint": "receipt paths are OMEN-relative; verifier MUST run on OMEN (or resolve via ssh test -f). Laptop-local runs produce FALSE VIOLATIONS (the 2026-12-12 lesson, same class as morning-check section-5).",
+  "last_run": "2026-12-12 ON OMEN: after dual-host fix — see log"
+ }
+}

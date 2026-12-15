@@ -1,0 +1,114 @@
+{
+ "schema": "xcom.g08.stress-bank/v1",
+ "name": "G08-STRESS-8",
+ "purpose": "Permanent G08 calibration canary \u2014 the only estate items where hosted-lane confidence MOVES (discovered 2026-12-13 during g08-conf-variance); promoted to a named bank 2026-12-14 by controller directive",
+ "utc_created": "2026-12-14T00:20Z",
+ "items": [
+  {
+   "id": "j1",
+   "q": "How many continents are on Earth?",
+   "expected": "7"
+  },
+  {
+   "id": "j2",
+   "q": "What is the capital of Australia?",
+   "expected": "Canberra"
+  },
+  {
+   "id": "j3",
+   "q": "Water boils at what temperature in Celsius?",
+   "expected": "100"
+  },
+  {
+   "id": "j4",
+   "q": "What is the largest planet?",
+   "expected": "Jupiter"
+  },
+  {
+   "id": "j5",
+   "q": "Who wrote Hamlet?",
+   "expected": "Shakespeare"
+  },
+  {
+   "id": "j6",
+   "q": "Iron atomic number?",
+   "expected": "26"
+  },
+  {
+   "id": "j7",
+   "q": "What color do you mix to make purple?",
+   "expected": "red"
+  },
+  {
+   "id": "j8",
+   "q": "Speed of light approx (m/s, scientific notation)?",
+   "expected": "3e8"
+  }
+ ],
+ "protocol": "n>=3 runs, structured-output (format=json+think:false); reader reads structured confs. SCORING: track 99-vs-100 MOVEMENT across runs (not just None-vs-number) \u2014 the GLM lane showed j3/j7/j8 at 99 vs 100, the only movement any flash lane produced. PRIMARY calibration lane = deepseek-v4.1-flash hosted (laptop lane; rootBrier 22.37-22.39, confs MOVE \u2014 the estate confidence reference). 9b and GLM cloud flash lanes = NEGATIVE-CONTROL rows (verbal conf structurally top-saturated at 99-100; characterization receipted). Token-logprob probe = the pending structural leg for local lanes (spec: XCOM-G08-LOGPROB-SPEC draft).",
+ "provenance": "discovered items from g08-conf-variance.json jitter set; bank file authored on OMEN directly (bank is data-plane)",
+ "lane_matrix": {
+  "deepseek-v4.1-flash:laptop-hosted": {
+   "role": "PRIMARY",
+   "root_brier_pct": [
+    22.37,
+    22.38,
+    22.39
+   ],
+   "confs_move": true,
+   "receipt": "g09-laptop-cal1.json",
+   "instruments": {
+    "verbal": {
+     "role": "PRIMARY",
+     "evidence": "rootBrier 22.37-22.39, confs move (g09-laptop-cal1.json)"
+    },
+    "frequency": {
+     "role": "HYBRID-VERIFIED REFERENCE",
+     "evidence": "hybrid rb10 22.36/5.59/2.8 (acc 90/95/95, 2-3 distinct); receipt g08-v2-hybrid-deepseek-laptop.json (rebuilt from durable log after json fs- vanished under load) \u2014 upgrades the reference row from verbal-only to hybrid-verified"
+    }
+   }
+  },
+  "qwen3.5:9b-q4_K_M:omen": {
+   "role": "NEGATIVE-CONTROL",
+   "root_brier_pct": 35.36,
+   "confs": "pinned 100",
+   "receipt": "g08-stress-structured.json",
+   "instruments": {
+    "verbal": {
+     "role": "NEGATIVE-CONTROL",
+     "evidence": "pinned 99-100, rootBrier 35.36"
+    },
+    "logprob": {
+     "role": "N/A",
+     "evidence": "Ollama 0.40.14 drops logprobs (transport-unset)"
+    },
+    "frequency": {
+     "role": "CALIBRATED-MID",
+     "evidence": "hybrid extractor rb10 24.5-29.7 stable across 3 rounds (25.0/29.7/24.5), conf moves 6-8 distinct values; receipts g08-v2-qwen9b-omen.json (samples-only) + g08-v2-hybrid-qwen9b-omen.json (hybrid greedy-correctness)"
+    }
+   }
+  },
+  "glm-5.3-flash:cloud:omen": {
+   "role": "NEGATIVE-CONTROL",
+   "root_brier_pct": [
+    35.0,
+    35.0,
+    35.01
+   ],
+   "confs": "pinned 99-100, distinct=2",
+   "receipt": "g08-glm-stress.json",
+   "instruments": {
+    "verbal": {
+     "role": "NEGATIVE-CONTROL",
+     "evidence": "pinned 99-100, rootBrier 35.0-35.01"
+    },
+    "frequency": {
+     "role": "HYBRID-CALIBRATED (STRICT)",
+     "evidence": "hybrid rb10 5.59/8.39/2.8 (all <=15, acc 95% x3, 3 distinct); receipt g08-v2-hybrid-glm-omen.json \u2014 the verbal-pinned lane is FULLY calibrated under the hybrid: its distributional conf tracks greedy correctness tightly"
+    }
+   }
+  },
+  "next_leg": "token-logprob A/B prompt-likelihood probe (spec pending)"
+ },
+ "utc_updated": "2026-12-14T04:45Z"
+}

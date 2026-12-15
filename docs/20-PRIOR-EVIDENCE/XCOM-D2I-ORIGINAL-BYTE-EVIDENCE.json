@@ -1,0 +1,53 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-D2I-ORIGINAL-BYTE-EVIDENCE",
+  "authored_utc": "2026-12-13T11:48Z",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLI Art 04",
+
+  "finding": "The 'second generation' (75a20a456ab5b18a) bytes are NOT absent — they were located and verified during this audit. The Review XXXI premise ('exact bytes remain absent from the supplied V10b archive') is TRUE for the V10b archive, but FALSE for the estate: both generations are on disk and cross-host consistent.",
+
+  "generations": {
+    "gen1_receipt_committed": {
+      "sha16": "e7d67ad7721c449b",
+      "size_bytes": 4637,
+      "located_in": "every pack V6/V7/V8/V9/V9a/V10b at ./XCOM-R2-D2I-PREREG-v3.json (pack root); extraction re-verified 2026-12-13",
+      "role": "the byte generation whose sha16 the D2i adjudicator's default expected-commitment references (and matches the receipt-recorded commitment in the V6-era receipt chain)"
+    },
+    "gen2_receipt_recorded": {
+      "sha16": "75a20a456ab5b18a",
+      "size_bytes": 4541,
+      "located_at": [
+        "OMEN /srv/data/xcom-archive/PREREGS/XCOM-R2-D2I-PREREG-v3.json",
+        "laptop [internal-path]/sites/xcom-dev/xgia/XCOM-R2-D2I-PREREG-v3.json (byte-identical)"
+      ],
+      "role": "the byte generation whose sha16 the ORIGINAL D2i measurement receipt records as its commitment"
+    },
+    "gen3_v2_protocol": {
+      "sha16": "2bbbc3f7ef324928",
+      "size_bytes": 2676,
+      "located_at": "/srv/data/xcom-archive/PREREGS/XCOM-R2-D2I-PREREG.json (the V2-generation protocol document, restored in V9)"
+    }
+  },
+
+  "semantic_equivalence_evidence": {
+    "method": "canonical-JSON normalization (json.loads -> json.dumps(sort_keys=True, separators=(',',':'))) applied to gen1 and gen2; equality of normalized forms = zero semantic delta",
+    "result": "gen1 == gen2 : TRUE (measured 2026-12-13 this session)",
+    "delta": "whitespace/indentation reformat only (4637 vs 4541 bytes)",
+    "conclusion": "NO retrospective hash substitution occurred and NONE is needed: both byte generations are preserved verbatim, both are retrievable, and the semantic content is identical. The receipt-commitment identifier 75a20a45 matches the bytes now on disk at PREREGS/-v3."
+  },
+
+  "verification_commands_auditor_can_replay": [
+    "ssh omen-node 'sha256sum /srv/data/xcom-archive/PREREGS/XCOM-R2-D2I-PREREG-v3.json'  # expect 75a20a456ab5b18a...",
+    "ssh omen-node 'tar -xzOf /srv/data/xcom-archive/xcom-agi-evidence-pack-openai-v6-20261212-2246.tar.gz ./XCOM-R2-D2I-PREREG-v3.json | sha256sum'  # expect e7d67ad7721c449b...",
+    "python3 -c \"import json,subprocess; a=...; b=...; print(json.dumps(json.loads(a),sort_keys=True)==json.dumps(json.loads(b),sort_keys=True))\"  # expect True"
+  ],
+
+  "status_classification": "VERIFIED-REMEDIATED (bytes located + semantic equivalence measured + replay commands provided) — NOT 'DOCUMENTED-only': this closure has primary evidence",
+
+  "caveats": [
+    "The V10b ARCHIVE itself ships only the 2bbbc3f7 (V2-protocol) + e7d67ad (pack-root -v3) generations; the 75a20a45 file lives in /srv/data/xcom-archive/PREREGS/ OUTSIDE the pack — a next-pack staging improvement (add ./PREREGS/XCOM-R2-D2I-PREREG-v3-archive-copy.json), not an evidence loss",
+    "Signer-ownership authentication remains open (MD-XLI Art 03) and does not affect byte provenance"
+  ]
+}

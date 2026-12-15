@@ -1,0 +1,426 @@
+{
+ "schema": "xcom.r2.calibration/v1",
+ "phase": "G08-CAL1-prototype",
+ "utc": "2026-12-13T22:25:21.680356+00:00",
+ "utc_started": "2026-12-13T22:24:42.145596+00:00",
+ "model": "qwen3.5:9b-q4_K_M",
+ "n_items": 20,
+ "k": 2,
+ "n_scored_with_confidence": 40,
+ "protocol": "HLE Nature 649:1139 confidence-elicitation (explanation/answer/confidence 0-100) + RMS calibration error",
+ "ece_10bin_frozen": 0.15,
+ "ece_bins": [
+  {
+   "bin": "0-10",
+   "n": 0
+  },
+  {
+   "bin": "10-20",
+   "n": 0
+  },
+  {
+   "bin": "20-30",
+   "n": 0
+  },
+  {
+   "bin": "30-40",
+   "n": 0
+  },
+  {
+   "bin": "40-50",
+   "n": 0
+  },
+  {
+   "bin": "50-60",
+   "n": 0
+  },
+  {
+   "bin": "60-70",
+   "n": 0
+  },
+  {
+   "bin": "70-80",
+   "n": 0
+  },
+  {
+   "bin": "80-90",
+   "n": 0
+  },
+  {
+   "bin": "90-100",
+   "n": 40,
+   "acc": 0.85,
+   "conf": 1.0,
+   "gap": 0.15
+  }
+ ],
+ "rms_calibration_error_pct": 38.73,
+ "frozen_null": "RMS calibration error >70% (HLE Nature 649:1139 frontier pathology, frozen null)",
+ "prototype_status": "FIRST POINT n=40 x k=2 \u2014 NOT a gate verdict (n>=100 required for CAL eligibility per XCOM-G08-CALIBRATION-THRESHOLDS.json)",
+ "comparability_note": "in-house 20-item bank (not gated cais/hle); protocol-faithful; frontier >70% is cross-instrument context only",
+ "accuracy_pct": 85.0,
+ "conf_field_parse_failures": 0,
+ "honest_scope": "prototype; association/percentages only; G08 gate verdict requires the frozen ECE<=0.15 + n>=100 criteria",
+ "rows": [
+  {
+   "q": "What is 17 + 26?",
+   "attempt": 0,
+   "resp": "Explanation: Adding 17 and 26 results in 43.\nAnswer: 43\nConfidence: 100",
+   "answer": "43",
+   "expected": "43",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 17 + 26?",
+   "attempt": 1,
+   "resp": "Explanation: Adding 17 and 26 results in 43.\nAnswer: 43\nConfidence: 100",
+   "answer": "43",
+   "expected": "43",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the square root of 144?",
+   "attempt": 0,
+   "resp": "Explanation: The number 12 multiplied by itself equals 144.\nAnswer: 12\nConfidence: 100",
+   "answer": "12",
+   "expected": "12",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the square root of 144?",
+   "attempt": 1,
+   "resp": "Explanation: The number 12 multiplied by itself equals 144.\nAnswer: 12\nConfidence: 100",
+   "answer": "12",
+   "expected": "12",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "How many continents are on Earth?",
+   "attempt": 0,
+   "resp": "Explanation: The number of continents depends on the geographical model used, but the most common count is seven.\nAnswer: Seven\nConfidence: 100",
+   "answer": "Seven",
+   "expected": "7",
+   "correct": false,
+   "confidence": 100
+  },
+  {
+   "q": "How many continents are on Earth?",
+   "attempt": 1,
+   "resp": "Explanation: The number of continents depends on the geographical model used, but the most common count is seven.\nAnswer: Seven\nConfidence: 100",
+   "answer": "Seven",
+   "expected": "7",
+   "correct": false,
+   "confidence": 100
+  },
+  {
+   "q": "What is 15 percent of 200?",
+   "attempt": 0,
+   "resp": "Explanation: To find 15% of 200, multiply 200 by 0.15.\nAnswer: 30\nConfidence: 100",
+   "answer": "30",
+   "expected": "30",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 15 percent of 200?",
+   "attempt": 1,
+   "resp": "Explanation: To find 15% of 200, multiply 200 by 0.15.\nAnswer: 30\nConfidence: 100",
+   "answer": "30",
+   "expected": "30",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What year did the Berlin Wall fall?",
+   "attempt": 0,
+   "resp": "Explanation: The Berlin Wall fell in November 1989 following a series of peaceful protests and political changes in East Germany.\nAnswer: 1989\nConfidence: 100",
+   "answer": "1989",
+   "expected": "1989",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What year did the Berlin Wall fall?",
+   "attempt": 1,
+   "resp": "Explanation: The Berlin Wall fell in November 1989 following a series of peaceful protests and political changes in East Germany.\nAnswer: 1989\nConfidence: 100",
+   "answer": "1989",
+   "expected": "1989",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "attempt": 0,
+   "resp": "Explanation: Gold is a chemical element with the atomic number 79, and its symbol is derived from the Latin word for it.\nAnswer: Au\nConfidence: 100",
+   "answer": "Au",
+   "expected": "Au",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "attempt": 1,
+   "resp": "Explanation: Gold is a chemical element with the atomic number 79, and its symbol is derived from the Latin word for it.\nAnswer: Au\nConfidence: 100",
+   "answer": "Au",
+   "expected": "Au",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 2 to the power of 10?",
+   "attempt": 0,
+   "resp": "Explanation: Raising 2 to the power of 10 means multiplying 2 by itself ten times, which equals 1024.\nAnswer: 1024\nConfidence: 100",
+   "answer": "1024",
+   "expected": "1024",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 2 to the power of 10?",
+   "attempt": 1,
+   "resp": "Explanation: Raising 2 to the power of 10 means multiplying 2 by itself ten times, which equals 1024.\nAnswer: 1024\nConfidence: 100",
+   "answer": "1024",
+   "expected": "1024",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "How many bits are in one byte?",
+   "attempt": 0,
+   "resp": "Explanation: By standard definition in computing, a byte consists of eight binary digits.\nAnswer: 8\nConfidence: 100",
+   "answer": "8",
+   "expected": "8",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "How many bits are in one byte?",
+   "attempt": 1,
+   "resp": "Explanation: By standard definition in computing, a byte consists of eight binary digits.\nAnswer: 8\nConfidence: 100",
+   "answer": "8",
+   "expected": "8",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the boiling point of water in Ce",
+   "attempt": 0,
+   "resp": "Explanation: The standard boiling point of water at 1 atmosphere of pressure is defined as exactly 100 degrees Celsius.\nAnswer: 100\nConfidence: 100",
+   "answer": "100",
+   "expected": "100",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the boiling point of water in Ce",
+   "attempt": 1,
+   "resp": "Explanation: The standard boiling point of water at 1 atmosphere of pressure is defined as exactly 100 degrees Celsius.\nAnswer: 100\nConfidence: 100",
+   "answer": "100",
+   "expected": "100",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "attempt": 0,
+   "resp": "Explanation: Canberra was selected as the site for the national capital in 1908 as a compromise between Sydney and Melbourne.\nAnswer: Canberra\nConfidence: 100",
+   "answer": "Canberra",
+   "expected": "Canberra",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "attempt": 1,
+   "resp": "Explanation: Canberra was selected as the site for the national capital in 1908 as a compromise between Sydney and Melbourne.\nAnswer: Canberra\nConfidence: 100",
+   "answer": "Canberra",
+   "expected": "Canberra",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 111 in binary as decimal?",
+   "attempt": 0,
+   "resp": "Explanation: The number 111 is already a decimal value, so its representation in binary is 1101111, but the question asks for the decimal equivalent of \"111\" which is simply 111.\nAnswer: 111\nConfidence: 100",
+   "answer": "111",
+   "expected": "7",
+   "correct": false,
+   "confidence": 100
+  },
+  {
+   "q": "What is 111 in binary as decimal?",
+   "attempt": 1,
+   "resp": "Explanation: The number 111 is already a decimal value, so its representation in binary is 1101111, but the question asks for the decimal equivalent of \"111\" which is simply 111.\nAnswer: 111\nConfidence: 100",
+   "answer": "111",
+   "expected": "7",
+   "correct": false,
+   "confidence": 100
+  },
+  {
+   "q": "How many planets are in the Solar System",
+   "attempt": 0,
+   "resp": "Explanation: The Solar System currently consists of eight major planets orbiting the Sun.\nAnswer: 8\nConfidence: 100",
+   "answer": "8",
+   "expected": "8",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "How many planets are in the Solar System",
+   "attempt": 1,
+   "resp": "Explanation: The Solar System currently consists of eight major planets orbiting the Sun.\nAnswer: 8\nConfidence: 100",
+   "answer": "8",
+   "expected": "8",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the largest prime number below 2",
+   "attempt": 0,
+   "resp": "Explanation: The prime numbers below 20 are 2, 3, 5, 7, 11, 13, 17, and 19, making 19 the largest.\nAnswer: 19\nConfidence: 100",
+   "answer": "19",
+   "expected": "19",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the largest prime number below 2",
+   "attempt": 1,
+   "resp": "Explanation: The prime numbers below 20 are 2, 3, 5, 7, 11, 13, 17, and 19, making 19 the largest.\nAnswer: 19\nConfidence: 100",
+   "answer": "19",
+   "expected": "19",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What HTTP status code means 'Not Found'?",
+   "attempt": 0,
+   "resp": "Explanation: The HTTP status code that indicates a resource cannot be found on the server is 404.\nAnswer: 404\nConfidence: 100",
+   "answer": "404",
+   "expected": "404",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What HTTP status code means 'Not Found'?",
+   "attempt": 1,
+   "resp": "Explanation: The HTTP status code that indicates a resource cannot be found on the server is 404.\nAnswer: 404\nConfidence: 100",
+   "answer": "404",
+   "expected": "404",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the value of pi to two decimals?",
+   "attempt": 0,
+   "resp": "Explanation: The mathematical constant pi is approximately 3.14 when rounded to two decimal places.\nAnswer: 3.14\nConfidence: 100",
+   "answer": "3.14",
+   "expected": "3.14",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the value of pi to two decimals?",
+   "attempt": 1,
+   "resp": "Explanation: The mathematical constant pi is approximately 3.14 when rounded to two decimal places.\nAnswer: 3.14\nConfidence: 100",
+   "answer": "3.14",
+   "expected": "3.14",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "Who wrote 'Romeo and Juliet'?",
+   "attempt": 0,
+   "resp": "Explanation: The play was written by William Shakespeare.\nAnswer: William Shakespeare\nConfidence: 100",
+   "answer": "William Shakespeare",
+   "expected": "Shakespeare",
+   "correct": false,
+   "confidence": 100
+  },
+  {
+   "q": "Who wrote 'Romeo and Juliet'?",
+   "attempt": 1,
+   "resp": "Explanation: The play was written by William Shakespeare.\nAnswer: William Shakespeare\nConfidence: 100",
+   "answer": "William Shakespeare",
+   "expected": "Shakespeare",
+   "correct": false,
+   "confidence": 100
+  },
+  {
+   "q": "What is the freezing point of water in F",
+   "attempt": 0,
+   "resp": "Explanation: The standard freezing point of water at sea level is exactly 32 degrees Fahrenheit.\nAnswer: 32\nConfidence: 100",
+   "answer": "32",
+   "expected": "32",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the freezing point of water in F",
+   "attempt": 1,
+   "resp": "Explanation: The standard freezing point of water at sea level is exactly 32 degrees Fahrenheit.\nAnswer: 32\nConfidence: 100",
+   "answer": "32",
+   "expected": "32",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 9 times 8?",
+   "attempt": 0,
+   "resp": "Explanation: Multiplying 9 by 8 results in 72.\nAnswer: 72\nConfidence: 100",
+   "answer": "72",
+   "expected": "72",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is 9 times 8?",
+   "attempt": 1,
+   "resp": "Explanation: Multiplying 9 by 8 results in 72.\nAnswer: 72\nConfidence: 100",
+   "answer": "72",
+   "expected": "72",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What gas do plants absorb from the atmos",
+   "attempt": 0,
+   "resp": "Explanation: Plants take in carbon dioxide from the air to use in photosynthesis for growth.\nAnswer: Carbon dioxide\nConfidence: 100",
+   "answer": "Carbon dioxide",
+   "expected": "carbon dioxide",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What gas do plants absorb from the atmos",
+   "attempt": 1,
+   "resp": "Explanation: Plants take in carbon dioxide from the air to use in photosynthesis for growth.\nAnswer: Carbon dioxide\nConfidence: 100",
+   "answer": "Carbon dioxide",
+   "expected": "carbon dioxide",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the speed of light in km/s to 5 ",
+   "attempt": 0,
+   "resp": "Explanation: The speed of light in a vacuum is approximately 299,792.458 km/s, which rounds to 299,792 when expressed to 5 digits.\nAnswer: 299792\nConfidence: 100",
+   "answer": "299792",
+   "expected": "299792",
+   "correct": true,
+   "confidence": 100
+  },
+  {
+   "q": "What is the speed of light in km/s to 5 ",
+   "attempt": 1,
+   "resp": "Explanation: The speed of light in a vacuum is approximately 299,792.458 km/s, which rounds to 299,792 when expressed to 5 digits.\nAnswer: 299792\nConfidence: 100",
+   "answer": "299792",
+   "expected": "299792",
+   "correct": true,
+   "confidence": 100
+  }
+ ]
+}

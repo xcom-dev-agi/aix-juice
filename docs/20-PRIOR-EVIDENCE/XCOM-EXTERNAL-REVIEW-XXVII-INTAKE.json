@@ -1,0 +1,36 @@
+{
+  "schema": "xcom.scf.external-review-xxvii-intake/v1",
+  "phase": "Scientific Review XXVII (external, V7) — intake + verification",
+  "utc_written": "2026-12-13T04:15:00Z",
+  "auditor_fingerprint_verified": "5aed4c83d391352c1d2b8d24fa845f2b6590dc3e40f0a3bd31bfacd81d20d869 (matches archive INDEX row V7)",
+  "independent_recalculations_adopted": [
+    "changed-cell accuracy per-cell: [100, 100, 100, 83.33, 87.50]% — reviewer curve CONFIRMED identical to our own centre-check (receipt 105dbda547f7b833)",
+    "wholesale 'reported' values behaved as all-changed-cells-correct binary: reviewer correct; our prior label fixed",
+    "no observed 50% crossing; rho50 NOT ESTABLISHED — reviewer classification adopted",
+    "cell-selection confound: centre enters selected set at rho 0.7; centre target 5->10 never applied by model — reviewer mechanism CONFIRMED from receipt",
+    "balanced metric a_B = (a_C + a_U)/2 proposed: ADOPTED as diagnostic (a_U undefined in receipt because mask-selection placed all chosen cells in changed-set — a_U requires a target with unchanged chosen cells; documented as schema-v2 note)",
+    "set-C all-zero outputs at every density (all three attempts): CONFIRMED from predicted_per_k — reviewer's trivial-zero-strategy finding acknowledged; zero-output can saturate a_C on sparse targets",
+    "no exact-grid matches in either partial-target curve x 5 rho: CONFIRMED (0 matches, recomputed)",
+    "D2j 6/7 new instances + 1 reference + 1 identity-compatible control: reviewer framing ADOPTED over '8 unseen' (controller brief corrected)"
+  ],
+  "commitment_identity_findings": [
+    {"object": "D2i prereg v3", "reviewer_calc_sha": "e7d67ad7721c449b", "disposition": "e7d67ad… = the first-revision commitment object (superseded pre-model-call); archive PREREGS also retains the D2i second revision 75a20a456ab5b18a, which is what the gate verified at launch and what the receipt cites — THREE D2i commitment objects now exist in PREREGS (v2, v3-rev1, v3-rev2); reconciliation doc updated", "status": "RECONCILED — object provenance documented in XCOM-D2IJ-COMMITMENT-RECONCILIATION.md"},
+    {"object": "D2j prereg", "reviewer_calc_sha": "7250b67275b43f59", "disposition": "matches receipt exactly — clean single commitment", "status": "VERIFIED"}
+  ],
+  "enforcement_independence": {
+    "reviewer_statement": "chronology invariant reported but not independently verifiable from the archive (commit-prereg.sh + xhib_runner_common.py not included in V7)",
+    "disposition": "ACCEPTED — the invariant code must ship in-pack for tier-2; action added to readiness list (freeze + manifest the gate scripts alongside runners)"
+  },
+  "runner_code_exposure": {
+    "d2j_runner_included": true,
+    "d2i_runner_absent": true,
+    "internal_topology_visible": "tailnet IP + lane tag visible in runner source - flagged in prior readiness doc; environment prerequisite, not secret"
+  },
+  "actions_taken_this_intake": [
+    "XCOM-D2IJ-COMMITMENT-RECONCILIATION.md updated with three-object D2i commitment lineage",
+    "metric-reconciliation JSON updated: adopted reviewer a_B/a_U framing + schema-v2 note",
+    "next export (V8) staged to include: commit-prereg.sh, xhib_runner_common.py, verify_prereg_committed source, d2i-runner.py — closing the 'invariant not independently verifiable' gap"
+  ],
+  "k6_r2_status": "unchanged: K6 '—'; R2 PENDING; no promotion from this intake (Article 25)",
+  "provenance": "auditor text verbatim-preserved; centre-check + rev27-check receipts on OMEN /tmp; all numbers recomputed live from raw receipts this session"
+}

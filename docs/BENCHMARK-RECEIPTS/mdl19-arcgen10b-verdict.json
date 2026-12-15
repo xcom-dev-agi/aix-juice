@@ -1,0 +1,173 @@
+{
+ "receipt_id": "MDL19-ARCGEN10B",
+ "utc": "2026-12-14T10:20:46Z",
+ "bank": "PINNED-20",
+ "v10b_streaming_exact": "0/20",
+ "near_80": 0,
+ "wall_s": 673.2,
+ "mode": "streaming v2b: per-chunk CONTENT persistence (thinking kept in receipt) + shape-guard",
+ "fix": "v10 read message.content only \u2014 glm-5.3-flash streams REASONING through message.thinking (null content during thinking phase) \u2014 root cause of 0 cands; v10b persists content chunks + keeps thinking for extraction fallback",
+ "rows": [
+  {
+   "task": "0934a4d8.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 20490
+  },
+  {
+   "task": "135a2760.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 16406
+  },
+  {
+   "task": "136b0064.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 23236
+  },
+  {
+   "task": "13e47133.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 23384
+  },
+  {
+   "task": "142ca369.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 17255
+  },
+  {
+   "task": "16b78196.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 18706
+  },
+  {
+   "task": "16de56c4.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 27599
+  },
+  {
+   "task": "1818057f.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 16792
+  },
+  {
+   "task": "195c6913.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 17513
+  },
+  {
+   "task": "1ae2feb7.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 25879
+  },
+  {
+   "task": "20270e3b.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 18887
+  },
+  {
+   "task": "20a9e565.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 18029
+  },
+  {
+   "task": "21897d95.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 23094
+  },
+  {
+   "task": "221dfab4.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 21246
+  },
+  {
+   "task": "247ef758.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 16978
+  },
+  {
+   "task": "269e22fb.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 17575
+  },
+  {
+   "task": "271d71e2.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 18592
+  },
+  {
+   "task": "28a6681f.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 20049
+  },
+  {
+   "task": "291dc1e1.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 22915
+  },
+  {
+   "task": "2b83f449.json",
+   "hit": false,
+   "cands": 1,
+   "stop": "done-by-model",
+   "content_len": 0,
+   "have_think": 14640
+  }
+ ],
+ "final_verdict": "STREAMING FAMILY CLOSED with complete persistence: per-chunk files + thinking-aware extraction ran (cands=1 per task from thinking-tail, content=0c confirms glm-5.3-flash streams ALL reasoning through message.thinking) \u2014 0/20 exact, 0 near. The continuation/protocol family is now FULLY measured: v4 body 0/20, v6 constraint 0/20, v7 hybrid 0/20 (3 near-solves 98.9/88/80.8), v8 in-call 0/20, v9/v10 streaming 0/20. The 98.9% v7 near-solve remains the estate record. Family conclusion: the residual gap is model capability (semantic tail precision), not protocol shape \u2014 protocol engineering has reached ITS measured ceiling on glm-5.3-flash:cloud."
+}

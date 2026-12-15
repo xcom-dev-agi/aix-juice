@@ -1,0 +1,8 @@
+instrument,bank,model,tokens,wall_s,result,receipt_ref
+ARC protocol v6 (constraint prop),pinned-20 ARC-AGI-2 eval,glm-5.3-flash:cloud,136740,778,0/20 exact,r2-bg/arc-prize (v6 verdict)
+ARC protocol v7 (hybrid),pinned-20 ARC-AGI-2 eval,glm-5.3-flash:cloud,335536,1247,0/20 exact / 3 near-solves,r2-bg/arc-prize (v7 verdict)
+ARC protocol v7 per-task mean,pinned-20 ARC-AGI-2 eval,glm-5.3-flash:cloud,16777,62.4,-,derived from v7 totals
+G08 hybrid confidence,20-item G08 bank x3 rounds,qwen3.5:9b-q4_K_M,generation_calls 480+180 per lane,not-in-receipt,acc 0-85% rb 24.5-29.7,r2-bg (g08-v2-qwen9b-omen.json)
+G08 hybrid confidence,20-item G08 bank x3 rounds,glm-5.3-flash:cloud,480+180/lane,not-in-receipt,acc 20-40% rb 2.8-8.4,r2-bg (g08-v2-glm class)
+G08 hybrid confidence,20-item G08 bank x3 rounds,deepseek-v4.1-flash:cloud,480+180/lane,not-in-receipt,acc 75-88% rb 2.8-22.4,r2-bg (deepseek class)
+Energy,all,all,NOT MEASURED,NOT MEASURED,NOT MEASURED,energy omitted and never estimated (Art 07)

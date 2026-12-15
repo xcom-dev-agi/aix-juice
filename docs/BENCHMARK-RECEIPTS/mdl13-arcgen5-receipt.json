@@ -1,0 +1,19 @@
+{
+ "receipt_id": "MDL13-ARCGEN5",
+ "utc": "2026-12-14T00:43:05Z",
+ "bank": "PINNED-20 (manifest xcom-dev/tmp/arc-bank-pinned-20.json, v4-identical assert verified)",
+ "v4_baseline": "0/20",
+ "v5_converter": "0/20",
+ "targeted_reasks": "0 conversions from 20 re-asks",
+ "paperpipe": {
+  "artifacts_ingested": "5/5",
+  "cc0_headers": "3/3 OK (grid+paper runners deployed to OMEN with SPDX CC0-1.0 headers)",
+  "verdict": "mdl13-paperpipe-verdict.json"
+ },
+ "findings": [
+  "CONVERTER HONEST NULL: geometric transforms (crop/rotate/mirror/const-swap) converted 0 \u2014 the near-solve errors are NOT geometric; 20270e3b candidate 44444444411444 vs gold 44444444444141 differs in DIGIT VALUE placement (both 4s, ordering), and 28a6681f 00000000110000 vs 00000000009900 differs in WHICH cells are 1s (gold has 9s). Same digit-bank, semantically different cell assignment.",
+  "CONCLUSION (sharper than v4): the gap is not post-processing geometry, it is CELL-LEVEL SEMANTIC assignment \u2014 the model emits correct digit multisets with wrong cell positions. Next lever must be constraint propagation at generation time (row/col consistency checks INSIDE the prompt), not post-hoc repair.",
+  "PINNED BANK doctrine landed: manifest arc-bank-pinned-20.json now committed beside runner; all future vN runs assert bank identity before executing.",
+  "CC0 pipeline live: bg-arc-paper stage-1 green (5/5 artifacts ingested, 3/3 runners license-clean); paper self-update wiring operational."
+ ]
+}

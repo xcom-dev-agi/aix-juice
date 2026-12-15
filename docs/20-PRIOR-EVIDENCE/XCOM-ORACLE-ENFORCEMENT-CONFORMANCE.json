@@ -1,0 +1,60 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-ORACLE-ENFORCEMENT-CONFORMANCE",
+  "authored_utc_measured_wallclock": "RECORDED-ACTUAL-UTC-13:09Z (authoring measured via date -u; prior hand-declared timestamps reconciled in XCOM-V12-TEMPORAL-PROVENANCE.json)",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLIII Art 05/06/07",
+
+  "verdict": "ENFORCEMENT NOT-VERIFIED — Review XXXIII Art 05 CONFIRMED. The oracle-blocking upgrade exists as SPECIFICATION (checklist JSON + oracle doc) but is NOT IMPLEMENTED in the executable commit gate. Classification: SPECIFIED / REPORTED, NOT VERIFIED-IMPLEMENTED.",
+
+  "supplied_implementation": {
+    "in_pack_path": "./commit-prereg.sh (V12 archive)",
+    "in_pack_sha256": "31ff985b2936e104edc3afd31f722e1dab6247791e96afb1a0d3ccbfaff84649",
+    "in_pack_oracle_references": 0,
+    "in_pack_suppressions_count": 2
+  },
+
+  "deployed_estate_implementation": {
+    "path": "[internal-path]/sites/xcom-dev/tools/commit-prereg.sh",
+    "sha256": "f678e152db19efce0a485ebd1305d3d8a69b7e38e51c073abb472ba262b7a750",
+    "authoritative_deployed": true,
+    "oracle_references": 0,
+    "suppressions_count": 3,
+    "controller_go_check": "ABSENT (no explicit GO/approval validation — only a comment mentioning 'controller rec')",
+    "note": "This is the digest MD-XLIII Art 05 requests. A newer version THAN supplied exists (differs from in-pack 31ff985b — it accumulated layer-check + incident-fix hoisting in prior sessions) but it still contains ZERO oracle enforcement."
+  },
+
+  "claim_vs_implementation_matrix": [
+    {"claimed": "six-field oracle record required at commit", "implementation": "NOT IMPLEMENTED (0 oracle references in script)"},
+    {"claimed": "INVALID_PROBE inputs refused", "implementation": "NOT IMPLEMENTED"},
+    {"claimed": "UNVERIFIED inputs refused", "implementation": "NOT IMPLEMENTED"},
+    {"claimed": "ORACLE_NA_STRUCTURAL recognized", "implementation": "NOT IMPLEMENTED"},
+    {"claimed": "controller GO verified before commit", "implementation": "NOT IMPLEMENTED"},
+    {"claimed": "validation before side effects", "implementation": "PARTIAL — the rule-7 placeholder/layer-chain check IS hoisted before side effects (incident-fix hoisting, f678e152 version); but NO MATHEMATICAL validation exists anywhere"},
+    {"claimed": "signing failure blocks commitment", "implementation": "NOT IMPLEMENTED — gpg sign/verify wrapped in '|| true' (3 suppressions on estate; 2 in-pack)"}
+  ],
+
+  "receipt_time_art07": {
+    "post_receipt_chain_sh": "/srv/data/xcom-archive + estate both carry the GENERIC caller-adjudicator slot: 'ADJ=$(bash -c \"$ADJ\" 2>&1)' — mathematical enforcement depends ENTIRELY on which adjudicator_cmd the caller passes; the chain itself enforces no oracle semantics",
+    "actual_oracle_aware_adjudicators_wired": ["d1-stubguard.py (measurable-ratio check only — NOT six-field oracle)"],
+    "invocation_evidence": "d1-watch cron -> post_receipt_chain.sh with d1-stubguard.py: receipt-time stub-rejection WORKS (proven: STUB-REJECT + STUB-GUARD history) but is ratio-presence only — oracle six-field: NOT invoked anywhere"
+  },
+
+  "conformance_review_verdict_art06": {
+    "pre_side_effect_validation_present": "YES for placeholder/layer-chain (line-16 hoisting, proven rc=4 refusal), NO for oracle six-field, NO for controller GO",
+    "refusal_vs_failure_vs_success_distinction": "script distinguishes MISSING-FILE (0 rejected, exit 1), STUB-GUARD fail (exit 4), success — but has no oracle stage to distinguish",
+    "silent_production_modifications": "the gpg '|| true' means a FAILED INDEX SIGNATURE still commits — the one silent-modification risk CONFIRMED PRESENT (Review XXXV/XXXVIII finding remains open)"
+  },
+
+  "what_would_make_this_VERIFIED_IMPLEMENTED": {
+    "scope_requires_controller_approval_per_art26": true,
+    "specified_patch": [
+      "hoist an oracle-verification block to the pre-side-effects region of the rule-7 check: for each probe input referenced in the prereg JSON, verify a six-field record exists with verdict ORACLE_VERIFIED or ORACLE_NA_STRUCTURAL(+)proof; refuse rc=4 with 'oracle-unverified probe <id>' otherwise",
+      "require an explicit CONTROLLER_GO_SHA16 field bound to the controller-approved revision; refuse when absent (the GO gate, machine-checked)",
+      "de-suppress signing: fail the commit (rc=5) when gpg sign or verify fails; delete the '|| true' on the sign line",
+      "run the negative-control self-test: assert MATH-GATE-NEGATIVE-CONTROLS.json NC-FIXEDPOINT-001 returns NA_STRUCTURAL inside the commit path; a gate that admits it is itself broken"
+    ],
+    "deployment_evidence_that_would_close_it": "new script sha256 + a refusal transcript (rc=4 on a synthetic oracle-unverified prereg, rc=5 on triggered signing failure) + a successful run transcript — all archived + INDEX-notarized"
+  }
+}

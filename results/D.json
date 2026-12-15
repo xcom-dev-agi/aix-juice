@@ -1,0 +1,199 @@
+{
+  "arm": "D",
+  "model": "glm-5.3-flash:cloud",
+  "n": 6,
+  "budget": 32768,
+  "think": true,
+  "pass1": 2,
+  "pass2": 4,
+  "parse_ok": 9,
+  "shape_ok": 9,
+  "rows": [
+    {
+      "task": "00576224.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 373
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 373
+        }
+      ]
+    },
+    {
+      "task": "009d5c81.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 4858
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 4858
+        }
+      ]
+    },
+    {
+      "task": "00dbd492.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": false,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 3327
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 3327
+        }
+      ]
+    },
+    {
+      "task": "03560426.json",
+      "pass2": false,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": false,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 1732
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": false,
+          "shape": true,
+          "done_reason": "length",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 1732
+        }
+      ]
+    },
+    {
+      "task": "05a7bcf2.json",
+      "pass2": false,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "not-grid",
+          "exact": false,
+          "shape": false,
+          "done_reason": "length",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 13212
+        },
+        {
+          "temperature": 0.7,
+          "status": "not-grid",
+          "exact": false,
+          "shape": false,
+          "done_reason": "length",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 13212
+        }
+      ]
+    },
+    {
+      "task": "0607ce86.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "not-grid",
+          "exact": false,
+          "shape": false,
+          "done_reason": "length",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 7368
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 7368
+        }
+      ]
+    }
+  ],
+  "budget_events": [
+    {
+      "gate": "BUDGET_EVENT",
+      "arm": "D",
+      "task": "03560426.json",
+      "think_len": 87460,
+      "budget": 32768,
+      "ratio": 0.667,
+      "severity": "SOFT-WARN"
+    },
+    {
+      "gate": "BUDGET_EVENT",
+      "arm": "D",
+      "task": "05a7bcf2.json",
+      "think_len": 68071,
+      "budget": 32768,
+      "ratio": 0.519,
+      "severity": "SOFT-WARN"
+    },
+    {
+      "gate": "BUDGET_EVENT",
+      "arm": "D",
+      "task": "05a7bcf2.json",
+      "think_len": 76313,
+      "budget": 32768,
+      "ratio": 0.582,
+      "severity": "SOFT-WARN"
+    },
+    {
+      "gate": "BUDGET_EVENT",
+      "arm": "D",
+      "task": "0607ce86.json",
+      "think_len": 60126,
+      "budget": 32768,
+      "ratio": 0.459,
+      "severity": "SOFT-WARN"
+    }
+  ],
+  "delta_vs_ref": {
+    "pass2": 2,
+    "parse": 4
+  }
+}

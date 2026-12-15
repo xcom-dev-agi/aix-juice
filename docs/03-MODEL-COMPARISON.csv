@@ -1,0 +1,11 @@
+family,vendor,access_class,estate_instance,orchestration_class,notes
+openai_gpt,OpenAI,hosted_api,not-connected (API key absent),hosted inference,reference external family; no estate lane
+anthropic_claude,Anthropic,hosted_api,not-connected,hosted inference,reference family; Claude-3.7 cited in SAGE micro as 58% frontier REFERENCE only
+google_gemini,Google DeepMind,hosted_api,not-connected,hosted inference,reference family
+deepseek_v41,DeepSeek,local_ollama_cloud,laptop :11434 deepseek-v4.1-flash:cloud,local orchestration of hosted inference,CONFIDENCE REFERENCE LANE (verbal moves, hybrid-verified per Review XXXV construct rules)
+qwen35,Alibaba Qwen,local_ollama,omen :11434 qwen3.5:9b-q4_K_M (+182 catalog via :11435),local inference,ARC grid + G08 workhorse; verbal conf = pinned negative-control
+glm53,Zhipu AI,local_ollama_cloud,omen :11434 glm-5.3-flash:cloud,local orchestration of hosted inference,frequency-hybrid STRICT-calibrated lane (Review XXXV answer-dependence annotation applies)
+minimax_m31,MiniMax (via Moonshot class),local_ollama_cloud,m1+omen :11434 minimax-m3.1-flash:cloud,local orchestration of hosted inference,listed per MODEL-ROSTER lanes
+meta_llama,Meta,hosted_catalog (omen-unified 11435),available via omen-unified 182-catalog ids,local inference,hosted-catalog presence only; no dedicated lane
+mistral,Mistral AI,hosted_catalog (omen-unified 11435),available via catalog,local inference,presence only
+microsoft_phi,Microsoft,hosted_catalog,available via catalog,local inference,presence only

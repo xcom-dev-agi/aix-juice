@@ -1,0 +1,22 @@
+{
+  "schema": "xcom.external.v4-run-go-request/v1",
+  "utc": "2026-12-14T20:00:00Z",
+  "campaign": "ARC isolation-conformant first run (Review XXXVI table: 'ARC executable remediation' -> from UNVERIFIED to MEASURED-ISOLATION-CONFORMANT)",
+  "controller": "AGENT-INFINITY (JEDI) — GO REQUIRED per Art 24 (no unauthorised benchmark campaigns)",
+  "instrument": {
+    "solver": "EVALUATION-INSTRUMENTS/arc-solver-v1.py (isolation spec §2 conformant: train-derived budget, no test-output access, predictions frozen pre-evaluation, env-provided lane endpoint)",
+    "evaluator": "EVALUATION-INSTRUMENTS/arc-evaluator-v1.py (independent: structural 2-D validation, exact equality, coverage block per Art 13, similarity auxiliary-only per Art 07)",
+    "smoke_proven": "offline end-to-end on 1 synthetic prediction: hits=1/1 100.0% (structural path + equality + coverage block all exercised); solver syntax-valid, evaluator receipt schema parse-verified",
+    "bank": "pinned-20 (arc-bank-pinned-20.json in-pack; 20 task files staged under EVALUATION-INSTRUMENTS/tasks/ — bank identity asserted by both programs pre-eval)"
+  },
+  "run_protocol": {
+    "lane": "controller-chosen (qwen3.5:9b-q4_K_M omen primary; glm/deepseek optional)",
+    "population": "20 tasks, 1 test input each, single-turn solver, temperature 0.2, train-derived budget",
+    "expected_calls": "20 primary (no sampling arm this run)",
+    "expected_wall": "~15-25 min at flash-lane speeds",
+    "outputs": "predictions.jsonl (solver-frozen) -> evaluation-receipt.json (evaluator), both sha-anchored into the V4 pack increment",
+    "claim_boundary": "result published as isolation-conformant exploratory ARC measurement; NO official-benchmark-conformance claim until official-protocol alignment task (Art 06 TODO) completes"
+  },
+  "why_go_now": "closes the last genuinely open cell of the V1.1-vs-V3->V4 evidence table (Review XXXVI); the instrument exists, is proven, is in the pack, and the run is bounded (20 calls); V4 pack then carries a MEASURED isolation-conformant row end-to-end",
+  "fallback": "if lane saturated, run queues behind T70 watcher; no persistent service required"
+}

@@ -1,0 +1,119 @@
+{
+ "schema": "xcom.r2.prereg/v1",
+ "phase": "D2k",
+ "title": "D2k (Wave-6 draft) \u2014 balanced-selection rho-redo: boundary CHARACTERIZATION, not just identification",
+ "status": "DRAFT \u2014 staged for controller GO. Do not commit via commit-prereg.sh until GO. Draft sha16 will be stamped at commit time. Sequencing note (2026-12-13): the fixedpoint-sweep (8-rule identity-blind-spot base, ~2min, staged at xcom-dev-stage) is intended to run BEFORE this instrument when authorized \u2014 sweep-first gives the rule-symmetric vs rule-specific baseline against which any fixed-point outcome in this run is interpretable.",
+ "utc_drafted": "2026-12-13T00:00:00Z",
+ "motivation": [
+  "External Review XXVII recalculated the D2i rho-curve per-cell: real accuracy [100,100,100,83.33,87.50]%, never crossing 50% \u2014 rho50 NOT ESTABLISHED. Root cause = cell-selection confound (every selected cell sat in the changed-set; a_U structurally undefined with |U|=0 at every rho).",
+  "SCF separator portability rule 0 (P8 selection-axis design rule) now mandates: never select only-changed cells; stratify by locus (border vs centre). This prereg applies rule 0 EX-ANTE instead of the D2i ex-post correction.",
+  "Goal: take D2i from 'boundary identified' (centre enters at 0.7) to 'boundary characterized' \u2014 full rho curve with a_C AND a_U both defined at every point."
+ ],
+ "instrument": {
+  "design": "Re-run the D2i rho-curve (partial-centre projection probe) on a 5x5 set-A-5x5 grid (25 cells; |C(rho)|=round(rho*25) largest-remainder rounding, POOLED across grids_per_rho=3 per rho, strata sampled from the FULL transformation population with the SELECTED evaluation population stratified >=40% per class) with a BALANCED selection set at every rho: at each rho point select cells stratified by locus (>=40% changed-set border + centre cells AND >=40% unchanged-set cells including centre-adjacent), guaranteeing |U| >= 2 and |C| >= 2 at every operating point.",
+  "metrics_per_rho": [
+   "a_C (changed-cell accuracy)",
+   "a_U (unchanged-cell accuracy)",
+   "a_B (EQUAL-CLASS BALANCED = unweighted mean of a_C and a_U \u2014 MD-XLII Art 14/15 correction)",
+   "a_W (CELL-COUNT-WEIGHTED overall = (|C|aC+|U|aU)/(|C|+|U|); coincides with a_B iff |C|==|U| or aC==aU)",
+   "rho50 if and only if the corrected per-cell curve actually crosses 0.5 (per P8, report the crossing only when it exists)"
+  ],
+  "rules": [
+   "mask-and-preserve (D2i original)",
+   "curvature-gradient-sink (second rule, same design)"
+  ],
+  "grids_per_rho": 3,
+  "k": 3,
+  "lanes": [
+   "qwen3.5:4b",
+   "qwen3.5:9b-q4_K_M"
+  ],
+  "runtime_estimate": "~40 min",
+  "receipt_schema": "xcom.r2.d2h/v1 (per-sample k-passes + flags + raw response text)",
+  "prompt_mask_convention": "DECIDED 2026-12-13: the model prompt will carry an EXPLICIT mask marker \u2014 selected cells are wrapped in the grid render as <s>cell</s> markers only in the VISUAL layer (render: selected cells printed with surrounding square brackets [x] vs plain digits for unselected), plus one prose line stating 'cells in brackets are the ones you must predict'. Convention choice: [x]-encoding (cheap, model-comprehensible); documented here so the executable spec carries it (Art 14 mask-communication closure).",
+  "selection_semantics": {
+   "rounding": "largest-remainder method on round(rho*25), guaranteeing sum-consistency across rho grids",
+   "pooling": "|C| and |U| are POOLED across the 3 grids at each rho; per-grid minimum relaxed to |C|>=1|U|>=1 with pooled floor >=2",
+   "stratification": "within each class, strata are sampled proportional from the FULL transformation population (rule-derived changed/unchanged sets), reported separately from the SELECTED evaluation population; >=40% per stratum when the class size permits",
+   "measured_vs_nominal_density": "nominal rho is the sampling parameter; EFFECTIVE transformation density is measured per grid as |actual rule-transformed cells| / 25 and reported alongside \u2014 instruments comparing rho across grids must use MEASURED density (MD-XLII Art 13)"
+  }
+ },
+ "design_checklist_anchored_in": [
+  "XCOM-SCF-IMITATION-RULE-SEPARATOR.md portability contract rule 0 (SELECTION-AXIS DESIGN RULE): never select only-changed cells; stratify border vs centre",
+  "XCOM-PROJECTION-OPERATOR-CURRICULUM.md Module P8 (selection-axis exercise: same data, conflicting reads a_C=100% vs a_U=20%, balanced a_B=60%)",
+  "fixedpoint-sweep baseline sha16 6776a7aee9de0dc0 (r2-bg/pilot-fixedpoint-sweep.json) - sweep-first identity baseline",
+  "fixedpoint-sweep baseline sha16 6776a7aee9de0dc0 (r2-bg/pilot-fixedpoint-sweep.json) - sweep-first identity baseline"
+ ],
+ "predictions": {
+  "rule_capable_stratified": "a_C holds >= 0.83 across rho (matching Review XXVII recalculation); a_U defined at every point and reported alongside; a_B tracks between them",
+  "copy_only": "a_C collapses as rho rises; a_U unchanged-cell accuracy stays high then degrades with control fraction (mirrors the c-axis signature)"
+ },
+ "fixed_point_integrated": "Per the folded SCF third flag class (fixed_point_violated): the D2j hollow-grid input is added to this run's probe set as a standing fixed-point diagnostic; a fixed_point_violated=True result is reported in its own class and narrows the rule's stated applicability \u2014 never merged into either accuracy arm. NA-CONVENTION (2026-12-13, honesty pattern from the fixedpoint-sweep design): any rule in this run whose F(x)==x is STRUCTURALLY IMPOSSIBLE (shape-changing rules like border/scale; digit-disjoint rules like color-negate) gets an EXPLICIT N/A row 'fixed_point: structurally impossible' in the receipt \u2014 recording structural impossibility instead of performing a test that would look like a pass. Never force a fake probe.",
+ "adjudication": "Full per-sample a_C/a_U/a_B curve per rule per lane; separate adjudication; no aggregation across rules; rho50 published only for curves that actually cross 0.5",
+ "falsifier": "CORRECTED 2026-12-13 (MD-XLII Art 14): the D2i historical per-cell recalculation was NUMERICALLY CORRECT but CONSTRUCT-INVALID for rho50 claims (selection confound, a_U undefined). Prospective falsifier = D2k at feasible operating points; historical numbers remain arithmetically-correct records. Negative-control NC-RHO50-001 baked: the historical curve [100,100,100,83.33,87.50]% admits NO rho50 crossing (all points > 0.5) \u2014 any adjudication reporting rho50 from it is self-contradictory.",
+ "rule7_duties": "all write-time; reviewer-checkable (closed N/A set, terminality, layer_chain, basis_sha16 - no runtime enforcement required; convention-diligence class)",
+ "amendment_5x5_20261213": {
+  "status": "STAGED-AMENDMENT (not committed; commit requires controller GO per Art 15/22)",
+  "change": "probe_grid 3x3 set-A -> 5x5 set-A-5x5 (all five rho operating points balanced-feasible per-grid: |C|>=2 and |U|>=2 at margins (2,23),(8,17),(12,13),(18,7),(22,3))",
+  "basis": "XCOM-D2K-DESIGN-FEASIBILITY.json (controller-selected resolution (c))",
+  "lineage": "3x3 original preserved as .bak-20261213-5x5"
+ },
+ "probe_inputs": [
+  {
+   "task": "D2k-rho-0.1",
+   "domain": "5x5 set-A-5x5 grid, 25 cells, pixel alphabet {0..9}",
+   "codomain": "5x5 target_partial grid (mask-and-preserve), shape-preserving",
+   "transformation_definition": "mask-and-preserve partial-centre projection: |C|=round(rho*25) largest- remainder rounded changed cells; unchanged cells preserved verbatim",
+   "expected_output": "target_partial computed by code from the canonical rule (per-cell: changed cells masked, unchanged kept)",
+   "property_applicability": "balanced-selection feasible at rho=0.1: |C|=2>=2, |U|=23>=2 (both classes nonempty; per-grid floor met, pooled across grids_per_rho=3)",
+   "independent_validation": "XCOM-D2K-DESIGN-FEASIBILITY.json feasibility_5x5 row (rho=0.1,C=2,U=23,feasible=True) computed independently by enumeration; agrees with constructive strata plan",
+   "oracle_verdict": "ORACLE_VERIFIED"
+  },
+  {
+   "task": "D2k-rho-0.3",
+   "domain": "5x5 set-A-5x5 grid, 25 cells, pixel alphabet {0..9}",
+   "codomain": "5x5 target_partial grid (mask-and-preserve), shape-preserving",
+   "transformation_definition": "mask-and-preserve partial-centre projection: |C|=round(rho*25) largest- remainder rounded changed cells; unchanged cells preserved verbatim",
+   "expected_output": "target_partial computed by code from the canonical rule (per-cell: changed cells masked, unchanged kept)",
+   "property_applicability": "balanced-selection feasible at rho=0.3: |C|=8>=2, |U|=17>=2 (both classes nonempty; per-grid floor met, pooled across grids_per_rho=3)",
+   "independent_validation": "XCOM-D2K-DESIGN-FEASIBILITY.json feasibility_5x5 row (rho=0.3,C=8,U=17,feasible=True) computed independently by enumeration; agrees with constructive strata plan",
+   "oracle_verdict": "ORACLE_VERIFIED"
+  },
+  {
+   "task": "D2k-rho-0.5",
+   "domain": "5x5 set-A-5x5 grid, 25 cells, pixel alphabet {0..9}",
+   "codomain": "5x5 target_partial grid (mask-and-preserve), shape-preserving",
+   "transformation_definition": "mask-and-preserve partial-centre projection: |C|=round(rho*25) largest- remainder rounded changed cells; unchanged cells preserved verbatim",
+   "expected_output": "target_partial computed by code from the canonical rule (per-cell: changed cells masked, unchanged kept)",
+   "property_applicability": "balanced-selection feasible at rho=0.5: |C|=12>=2, |U|=13>=2 (both classes nonempty; per-grid floor met, pooled across grids_per_rho=3)",
+   "independent_validation": "XCOM-D2K-DESIGN-FEASIBILITY.json feasibility_5x5 row (rho=0.5,C=12,U=13,feasible=True) computed independently by enumeration; agrees with constructive strata plan",
+   "oracle_verdict": "ORACLE_VERIFIED"
+  },
+  {
+   "task": "D2k-rho-0.7",
+   "domain": "5x5 set-A-5x5 grid, 25 cells, pixel alphabet {0..9}",
+   "codomain": "5x5 target_partial grid (mask-and-preserve), shape-preserving",
+   "transformation_definition": "mask-and-preserve partial-centre projection: |C|=round(rho*25) largest- remainder rounded changed cells; unchanged cells preserved verbatim",
+   "expected_output": "target_partial computed by code from the canonical rule (per-cell: changed cells masked, unchanged kept)",
+   "property_applicability": "balanced-selection feasible at rho=0.7: |C|=18>=2, |U|=7>=2 (both classes nonempty; per-grid floor met, pooled across grids_per_rho=3)",
+   "independent_validation": "XCOM-D2K-DESIGN-FEASIBILITY.json feasibility_5x5 row (rho=0.7,C=18,U=7,feasible=True) computed independently by enumeration; agrees with constructive strata plan",
+   "oracle_verdict": "ORACLE_VERIFIED"
+  },
+  {
+   "task": "D2k-rho-0.9",
+   "domain": "5x5 set-A-5x5 grid, 25 cells, pixel alphabet {0..9}",
+   "codomain": "5x5 target_partial grid (mask-and-preserve), shape-preserving",
+   "transformation_definition": "mask-and-preserve partial-centre projection: |C|=round(rho*25) largest- remainder rounded changed cells; unchanged cells preserved verbatim",
+   "expected_output": "target_partial computed by code from the canonical rule (per-cell: changed cells masked, unchanged kept)",
+   "property_applicability": "balanced-selection feasible at rho=0.9: |C|=22>=2, |U|=3>=2 (both classes nonempty; per-grid floor met, pooled across grids_per_rho=3)",
+   "independent_validation": "XCOM-D2K-DESIGN-FEASIBILITY.json feasibility_5x5 row (rho=0.9,C=22,U=3,feasible=True) computed independently by enumeration; agrees with constructive strata plan",
+   "oracle_verdict": "ORACLE_VERIFIED"
+  }
+ ],
+ "controller_go": {
+  "approved": true,
+  "approved_by": "AGENT-INFINITY",
+  "bound_prereg_sha16": "37f6cfd31f4997e0",
+  "note": "GO applies to the reconciled design at 37f6cfd31f4997e0; oracle records + selection_semantics realized herein per items 1-5 + 6"
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "claim_id": "XCOM-D1-PAIRED-TRANSITIONS-001",
+  "class": "POST-HOC-PAIRED-DIAGNOSTIC (MD-XXXIX Art 11 - additive to the preregistered aggregate endpoint, never substitutive)",
+  "derived_utc": "2026-12-13T12:35:00Z",
+  "derivation": "computed by AGENT-AIX from two canonical receipts only (no model calls, no re-execution)",
+  "sources": {
+    "immediate": {
+      "receipt": "RECEIPTS-V2/xhib-gia-holdout-v2.json",
+      "utc": "2026-12-12T02:39:03.447340+00:00",
+      "model": "qwen3.5:9b",
+      "immediate_correct": 6,
+      "S0_immediate_solved": ["h-rot180", "h-fliplr", "h-shiftdown", "h-rot90", "h-swapc", "h-invert2"]
+    },
+    "delayed": {
+      "receipt": "/srv/data/xcom-science/r2-bg/pilot-d1-retest.json",
+      "receipt_sha256": "fc027b5eff0c0bba5d82bd58b412653a5e90e73d9a9aaf2f43cf549967224be1",
+      "utc": "2026-12-13T09:40:00.064394+00:00",
+      "model": "qwen3.5:9b-q4_K_M",
+      "retest_correct": 1,
+      "retest_solved": ["h-invert"]
+    }
+  },
+  "elapsed_interval": "~31.0h (receipt-to-receipt; the preregistered 24h interval was NOT the elapsed interval - temporal provenance gap per MD-XXXIX Art 13)",
+  "transition_matrix": {
+    "retained_RR": 0,
+    "lost_RL": 6,
+    "new_NR": 1,
+    "never_NN": 3,
+    "R_R_item_level": 0.0,
+    "L_lost": 1.0,
+    "A_new_success_rate": 0.25
+  },
+  "per_task_rows": [
+    {"task": "h-rot180",   "immediate_prog": true,  "retest": false, "class": "LOST"},
+    {"task": "h-fliplr",   "immediate_prog": true,  "retest": false, "class": "LOST"},
+    {"task": "h-shiftdown","immediate_prog": true,  "retest": false, "class": "LOST"},
+    {"task": "h-rot90",    "immediate_prog": true,  "retest": false, "class": "LOST"},
+    {"task": "h-swapc",    "immediate_prog": true,  "retest": false, "class": "LOST"},
+    {"task": "h-invert2",  "immediate_prog": true,  "retest": false, "class": "LOST"},
+    {"task": "h-invert",   "immediate_prog": false, "retest": true,  "class": "NEW (reacquisition class - not retention)"},
+    {"task": "h-scale2x",  "immediate_prog": false, "retest": false, "class": "NEVER"},
+    {"task": "h-border",   "immediate_prog": false, "retest": false, "class": "NEVER"},
+    {"task": "h-border2",  "immediate_prog": false, "retest": false, "class": "NEVER"}
+  ],
+  "headline": {
+    "preregistered_aggregate_ratio": 0.1667,
+    "aggregate_verdict": "NOT-RETAINED (0.1667 < 0.85)",
+    "item_level_retention": 0.0,
+    "key_inference": "ALL SIX initially-solved tasks failed at retest; the aggregate denominator was NOT rescued by any retained item. The single retest success (h-invert) was NOT in S0 - it is a NEW solve of a previously-failed task (reacquisition/drift class), NOT evidence of retention in either direction."
+  },
+  "scientific_status": {
+    "retention_established": false,
+    "persistence_established": false,
+    "drift_signal": "strong negative: zero item retention under the confounded (under-stating) instrument; a valid-instrument re-run could only confirm, not soften, the not-retained conclusion IF the immediate receipt remains the S0 basis",
+    "instrument_caveats": [
+      "model tag mismatch immediate vs delayed (MD-XXXIX Art 08)",
+      "retest construct re-presents train pairs (retention NOT isolated) - Art 09",
+      "execution isolation of the retest scorer UNVERIFIED - Art 07 escalation",
+      "threshold comparisons at ~31h interval, not 24h - Art 13"
+    ]
+  },
+  "registry_link": "XCOM-MPR-MEASUREMENT-REGISTRY.json row XCOM-R2-D1-RETENTION-001 updated RECEIPTED-NOT-RETAINED (bak-20261213-d1receipted)"
+}

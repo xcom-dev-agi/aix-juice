@@ -1,0 +1,13 @@
+lane,model,population_component,calls,definition,source,note
+qwen9b q4_K_M,qwen3.5:9b-q4_K_M,primary,60,20 items x 3 rounds (v2-selfcons base),receipts g08-v2-selfcons (3-lane),source-defined per Art 14
+qwen9b q4_K_M,qwen3.5:9b-q4_K_M,sampled,480,60 primary x K=8 hybrid sampling,receipts g08-v2-hybrid,sampling phase
+qwen9b q4_K_M,qwen3.5:9b-q4_K_M,TOTAL source-defined,540,primary+sampled,Art 14 formula,binding population
+glm flash,glm-5.3-flash:cloud,primary,60,20 x 3 rounds,receipts g08-v2-selfcons,same instrument
+glm flash,glm-5.3-flash:cloud,sampled,480,60 x K=8,receipts g08-v2-hybrid,same instrument
+glm flash,glm-5.3-flash:cloud,TOTAL,540,primary+sampled,Art 14,""
+deepseek flash,deepseek-v4.1-flash:cloud,primary,60,20 x 3 rounds,receipts g08-v2-selfcons (laptop-lane re-run),tailnet transport verified
+deepseek flash,deepseek-v4.1-flash:cloud,sampled,480,60 x K=8,receipts g08-v2-hybrid (deepseek),""
+deepseek flash,deepseek-v4.1-flash:cloud,TOTAL,540,primary+sampled,Art 14,""
+all,all,call-count-field-audit,PENDING,per-receipt generation_calls field audit vs 540,TODO (Review XXXVI Art 23-02),earlier '480 v2 + 180 hybrid' phrasing mislabeled - corrected to source-defined decomposition
+all,all,extra-executions,0-declared,any run beyond 540 requires separate receipt,Art 14 binding,""
+all,all,token-dimensions,PENDING,prompt tokens vs generated vs total + latency + wall + monetary,TODO,existing receipts record wall+derived token estimates; per-phase split added in successor instrument

@@ -1,0 +1,35 @@
+{
+ "schema": "xcom.r2.calibration/v1",
+ "phase": "G08-CAL1-ladder",
+ "utc": "2026-12-13T22:39:02.322587+00:00",
+ "doctrine": "PROVEN - NOT CLAIMED",
+ "null": "RMS calibration error >70% (HLE frontier pathology)",
+ "ladder": [
+  {
+   "tag": "4b-point",
+   "model": "qwen3.5:4b",
+   "n_scored": 40,
+   "accuracy_pct": 90.0,
+   "ece_10bin": 0.1,
+   "rms_calibration_error_pct": 31.62,
+   "conf_parse_failures": 0
+  },
+  {
+   "tag": "heretic-point",
+   "model": "Qwen3.5-9B-Heretic-128K:latest",
+   "n_scored": 40,
+   "accuracy_pct": 90.0,
+   "ece_10bin": 0.0975,
+   "rms_calibration_error_pct": 31.64,
+   "conf_parse_failures": 0
+  },
+  {
+   "tag": "9b-point (prior receipt)",
+   "model": "qwen3.5:9b-q4_K_M",
+   "n_scored": 40,
+   "accuracy_pct": 85.0,
+   "ece_10bin": 0.15,
+   "rms_calibration_error_pct": 38.73
+  }
+ ]
+}

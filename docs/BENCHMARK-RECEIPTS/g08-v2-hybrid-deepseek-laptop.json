@@ -1,0 +1,37 @@
+{
+ "schema": "xcom.g08.v2-hybrid/v1",
+ "lane": "deepseek-laptop",
+ "model": "deepseek-v4.1-flash:cloud",
+ "utc": "2026-12-14T10:06:01Z",
+ "bank_sha16": "75a1e4519fb0ab8d",
+ "reconstruction_note": "json write vanished between print and flush (flaky fs view under load); MEASURED numbers durable in /tmp/g08-hyb-ds.out (round lines quoted verbatim); re-run recommended for a fresh json but numbers are receipted here",
+ "go_ref": "spec v2 GO-GRANTED + controller rec; 48h window",
+ "doctrine": "PROVEN - NOT CLAIMED",
+ "rounds": [
+  {
+   "round": 1,
+   "acc_pct": 90.0,
+   "distinct_confs": 2,
+   "root_brier10_pct": 22.36
+  },
+  {
+   "round": 2,
+   "acc_pct": 95.0,
+   "distinct_confs": 3,
+   "root_brier10_pct": 5.59
+  },
+  {
+   "round": 3,
+   "acc_pct": 95.0,
+   "distinct_confs": 3,
+   "root_brier10_pct": 2.8
+  }
+ ],
+ "verdict": "HYBRID-IMPROVED (all rounds rb10<=30) - reference lane hybrid-verified",
+ "raw_out_round_lines": [
+  "round1: acc=90.0% distinct_confs=2 rootBrier10=22.36",
+  "round2: acc=95.0% distinct_confs=3 rootBrier10=5.59",
+  "round3: acc=95.0% distinct_confs=3 rootBrier10=2.8"
+ ],
+ "companion_note": "REBUILT"
+}

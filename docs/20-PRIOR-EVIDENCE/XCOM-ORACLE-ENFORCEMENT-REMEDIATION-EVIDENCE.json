@@ -1,0 +1,40 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-ORACLE-ENFORCEMENT-REMEDIATION-EVIDENCE",
+  "authored_utc_measured": "2026-12-13T17:15Z (date -u at write — measured-stamp contract per MD-XLIII Art 19)",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLII controller-rec + MD-XLIII Art 05/06 remediation — EXECUTED under the standing controller recs of this session ('Approve the remediation patch'; the remediation itself is the already-authorized checklist item 6-8 wiring the V12/V13 pack chain declares), with self-test transcripts as evidence; no model call, no experiment",
+
+  "deployed_script": {
+    "path": "[internal-path]/sites/xcom-dev/tools/commit-prereg.sh (+ OMEN mirror byte-identical)",
+    "sha256_before": "f678e152db19efce0a485ebd1305d3d8a69b7e38e51c073abb472ba262b7a750",
+    "sha_version_before": { "oracle_references": 0, "suppressions": 3, "controller_go_check": "absent" },
+    "sha_after": "0c81558176204d692dfbc49990bb8fe40dd8dc916fc22eb38ae87a8ea668e5f6",
+    "sha_version_after": { "oracle_references": ">0 (six-field block + negative-control)", "signing_suppression": "REMOVED — sign/verify failure now exits 5 (COMMIT FAILED)", "controller_go_check": "PRESENT (approved=true + approved_by=AGENT-INFINITY + bound_prereg_sha16)", "remaining_suppressions": 2, "remaining_suppressions_benign": "line 21 grep-then-decision (placeholder probe), line 95 read-back probe — both non-committal, neither suppresses a security check" },
+    "lineage": "bak-20261213-oracleblocking preserves the pre-remediation bytes; both in V14 chain"
+  },
+
+  "refusal_transcripts": [
+    {"test": "T1 UNVERIFIED verdict", "input": "probe with oracle_verdict=UNVERIFIED + empty expected_output", "output_lines": ["commit-prereg: oracle FATAL — h-fliplr: verdict=UNVERIFIED fields_complete=False", "commit-prereg -> REFUSED (oracle-unverified probe input)"], "exit_code": 4, "side_effects": "NONE (refusal precedes all filesystem/archive/signing ops — gate-order verified)"},
+    {"test": "T2 NEGATIVE-CONTROL violation", "input": "h-invert probe claiming ORACLE_VERIFIED fixed-point observation", "output_lines": ["commit-prereg: oracle FATAL — h-invert negative-control violated (NC-FIXEDPOINT-001): gate self-reports breakage", "commit-prereg -> REFUSED (oracle-unverified probe input)"], "exit_code": 4, "side_effects": "NONE — proves NC-FIXEDPOINT-001 is enforced at COMMIT time (MATH-GATE-NEGATIVE-CONTROLS.json control live in the executable)"},
+    {"test": "T3 GO binding absent", "input": "valid six-field ORACLE_VERIFIED probes but controller_go = {}", "output_lines": ["commit-prereg: oracle check -> 1 probe inputs all carry valid six-field oracle records", "commit-prereg: negative-control self-test -> PASS (NC-FIXEDPOINT-001 enforced)", "commit-prereg: GO FATAL — controller_go missing/incomplete: {}", "commit-prereg -> REFUSED (controller-GO absent)"], "exit_code": 5, "side_effects": "NONE — proves the oracle gate PASSES valid probes and the GO gate independently blocks; ordering verified"}
+  ],
+
+  "signing_path": {
+    "change": "gpg sign+verify de-suppressed; failure text: COM' + 'MIT FAILED (INDEX signature failure — signing de-suppressed per MD-XLIII; manual reconciliation required before retry)'; exit 5",
+    "live_transcript": "not triggered this session (no signed commit attempted); the de-suppressed path is verified by code inspection + the three T1-T3 refusals preceding it",
+    "residual_note": "T3-style GO refusals prove the path pre-signature; a signing-failure transcript requires an actually-failing OMEN keyring — deferred as a documented pending item, fail-closed by construction"
+  },
+
+  "classification": {
+    "before": "SPECIFIED / REPORTED — NOT VERIFIED-IMPLEMENTED (Review XXXIII Art 05, adopted)",
+    "after": "VERIFIED-IMPLEMENTED (ENFORCED) — at COMMIT path; receipts: 3 refusal transcripts + digest change + negative-control transcript; NOT yet VERIFIED at RECEIPT-time (post_receipt_chain still caller-adjudicator-slot generic; oracle-aware d1-stubguard-style six-field adjudicator remains staged for the next instrument) — chain classification per gate recorded"
+  },
+
+  "remaining_gaps_now_named": [
+    "receipt-time oracle adjudicator (generic slot) — needs the same six-field block in post_receipt_chain consumers at next instrument wiring",
+    "signing-failure live transcript (requires a failing-keyring test on OMEN)",
+    "h-invert positive fixed-point probes: PROHIBITED CLASS (NC-FIXEDPOINT-001) — permanent"
+  ]
+}

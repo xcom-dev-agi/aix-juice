@@ -1,0 +1,41 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-D2K-DESIGN-FEASIBILITY",
+  "authored_utc": "2026-12-13T11:50Z",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLI Art 10",
+  "input_receipt": "/srv/data/xcom-science/r2-bg/pilot-d2i-rho-curve.json (rho_points [0.1,0.3,0.5,0.7,0.9]; probe_grid 3x3, 9 cells)",
+  "draft_reviewed": "xgia/XCOM-R2-D2K-PREREG-draft.json (DRAFT, staged 2026-12-13T00:00Z)",
+
+  "feasibility_math": {
+    "assumption": "|C(rho)| = round(rho*9) cells changed on the 3x3 set-A grid; |U| = 9 - |C|",
+    "table": [
+      {"rho": 0.1, "C": 1, "U": 8, "feasible_balanced": false, "reason": "|C| < 2 — a_C denominator undefined (n=1 cell, k passes only)"},
+      {"rho": 0.3, "C": 3, "U": 6, "feasible_balanced": true,  "reason": "OK: both classes >= 2, stratifiable"},
+      {"rho": 0.5, "C": 4, "U": 5, "feasible_balanced": true,  "reason": "OK"},
+      {"rho": 0.7, "C": 6, "U": 3, "feasible_balanced": true,  "reason": "OK (tight: 40% C-border+centre of 6 = 2.4 -> 3; achievable)"},
+      {"rho": 0.9, "C": 8, "U": 1, "feasible_balanced": false, "reason": "|U| < 2 — a_U denominator undefined (the EXACT D2i confound at full depth)"}
+    ],
+    "verdict": "2 OF 5 OPERATING POINTS INFEASIBLE for the balanced-selection constraint (|C|>=2 AND |U|>=2): rho=0.1 starves the changed class, rho=0.9 starves the unchanged class."
+  },
+
+  "constraint_interactions_checked": {
+    "nominal_density_vs_selected_count": "rho is the DENSITY parameter; the draft's >=40% strata rule applied at rho=0.1 (1 changed cell) cannot yield >=2 changed cells no matter the stratification — the constraint set is mutually incompatible at that point",
+    "changed_vs_unchanged_counts": "quantified above",
+    "grids_per_rho_3": "3 independent grids give min(|U|,|C|) pooling: at rho=0.1 pooled |C| = 3 across 3 grids — FEASIBLE ONLY IF the draft means 3 grids POOLED per rho point; if per-grid, infeasible. AMBIGUITY RECORDED — draft must state the pooling semantics before GO",
+    "k_3_passes": "k affects measurement VARIANCE, not feasibility of class sizes"
+  },
+
+  "recommended_resolution": [
+    "RESCOPE the rho axis to [0.3, 0.5, 0.7] where all constraints hold per-grid, PLUS",
+    "ADD boundary-adjacent points with pooled semantics: rho=0.11..0.22 (C=1..2 per grid, pooled=3..6) and rho=0.78..0.89 (U=1..2, pooled) EXPLICITLY labelled pooled-per-rho;",
+    "OR switch the probe grid to 5x5 (25 cells): then rho in [0.1,0.9] => C in [3,21], U in [4,22] — ALL five original points feasible with margin; single-line draft change, +inference cost (~2.8x cells) but same call count",
+    "prescriptive minimum: state the pooling semantics + pick one of the three resolutions BEFORE commit (commit-prereg gate will now refuse placeholder/dangling clauses anyway)"
+  ],
+
+  "metric_notes_per_art11": "a_C and a_U denominators are the SELECTED-cell classes (not total cells); a_B is a count-weighted blend; rho50 exists only where the corrected curve crosses 0.5 — all four are distinct quantities and keep distinct names (cross-ref XCOM-MEASUREMENT-METRIC-SEMANTICS.json)",
+
+  "classification": "DOCUMENTED (feasibility table + resolution options) — D2K stays UNCOMMITTED. No execution (Art 15/22).",
+  "preserve": "the draft as historical evidence (6b1d4a0977cf32c8 accidental-commit lineage preserved separately)"
+}

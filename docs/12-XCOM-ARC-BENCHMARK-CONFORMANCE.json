@@ -1,0 +1,16 @@
+{
+  "schema": "xcom.external.arc-conformance/v1",
+  "utc": "2026-12-14T15:00:00Z",
+  "doctrine": "PROVEN - NOT CLAIMED",
+  "review": "XXXVI",
+  "instruments": [
+    {"runner": "arc-gen6.py (in pack v1.1, scrubbed lane)", "oracle_leakage": "VERIFIED (budget_for + in-prompt expected row count)", "classification": "oracle-assisted exploratory", "conformance_claim": "NONE"},
+    {"runner": "v4/v7/v8/v9/v10 protocol-family runners", "oracle_leakage": "SUSPECTED SAME PATTERN — per-instrument code audit PENDING (family shares runner lineage)", "classification": "pending per-instrument audit", "conformance_claim": "NONE"}
+  ],
+  "family_results_preserved": ["v4 0/20", "v6 0/20 (oracle-assisted instrument)", "v7 0/20 + near-solves 98.9/88/80.8 grid-similarity", "v8 0/20", "v9 0/20", "v10 0/20 + 0 near (streaming)"],
+  "family_conclusion_REVISED (Art 09 rectraction)": "tested protocol family produced no exact hits; residual gap NOT causally isolated between model competence, extraction defects, representation limitations, oracle-coupled protocol effects",
+  "frozen_bank": {"manifest": "tmp/arc-bank-pinned-20.json (pinned-20, bank-identity asserted pre-run since v5)", "task_ids": "in manifest", "per_task_sha256": "NOT YET RECORDED — manifest extension specified (V1.2), full-bank digest to follow when regenerated", "dev_vs_eval_split": "evaluation/ split used for all protocol runs (official evaluation split; training untouched)"},
+  "structural_validation_state": "v7 near-solves measured on 2-D grid similarity (auxiliary metric, labelled); exact-equality scoring used for hits; full structural-validation chain (Art 07) = spec'd for V1.2 instruments",
+  "receipt_integrity": "all listed verdicts durable under [internal-path]/sites/xcom-dev/tmp/ + /srv/data/xcom-science/arc-prize/ (mdl13-mdl19)",
+  "reproduction": "oracle-isolation-conformant rerun requires XCOM-ARC-ORACLE-ISOLATION-SPEC §2 implementation + bank manifest extension — NO claim until then"
+}

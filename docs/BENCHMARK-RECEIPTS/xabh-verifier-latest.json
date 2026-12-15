@@ -1,0 +1,36 @@
+{
+ "schema": "xcom.agi.xabh/v1",
+ "utc": "2026-12-14T12:25:01.996526+00:00",
+ "msg_id": "verify-20261214T122501-1b6a01",
+ "from_agent": "xabh-verifier",
+ "to_agent": "agent-aix",
+ "reply_to": null,
+ "thread_id": "blue-heaven-20261213",
+ "lane": "GOVERNANCE",
+ "kind": "judgement",
+ "priority": "normal",
+ "subject": "BLUE HEAVEN verify (full): UNVERIFIABLE - 4 checks, 0 violation(s)",
+ "checks": [
+  {
+   "check": "registration_invariant",
+   "verdict": "VERIFIED",
+   "detail": "governance inboxes=12 missing-in-registry=none"
+  },
+  {
+   "check": "routing_integrity_dir_inboxes",
+   "verdict": "VERIFIED",
+   "detail": "extensionless dir-inboxes=none (invisible to *.jsonl glob = governance gap)"
+  },
+  {
+   "check": "thread_integrity",
+   "verdict": "VERIFIED",
+   "detail": "threads=73 mismatched=none corrupt_rows=0"
+  },
+  {
+   "check": "roundtrip_persistence_readback",
+   "verdict": "PERSISTED",
+   "detail": "probe_id=probe-6887d2ed15 posted=True acked=True corrupt=0 self-ack-class=PERSISTENCE-READBACK"
+  }
+ ],
+ "doctrine": "PROVEN - NOT CLAIMED"
+}

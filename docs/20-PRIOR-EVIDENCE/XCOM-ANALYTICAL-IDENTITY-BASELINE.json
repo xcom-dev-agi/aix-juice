@@ -1,0 +1,37 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-ANALYTICAL-IDENTITY-BASELINE",
+  "authored_utc_measureddate_u": "2026-12-13T13:12Z (measured via date -u this session)",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLII Art 15 correction + MD-XLIII Art 15",
+
+  "definition": "STRICT IDENTITY PREDICTOR: the predictor that returns its input unchanged, Y_hat = X, on every grid — the zero-effort baseline for any D2k-class partial-cell instrument.",
+  "verified_computationally": true,
+
+  "baseline_predictions": {
+    "changed_cell_accuracy": {"value": 0.0, "condition": "whenever |C| >= 1 (at least one genuinely changed cell)", "reason": "every changed cell Y_i != X_i is predicted unchanged => wrong"},
+    "unchanged_cell_accuracy": {"value": 1.0, "condition": "whenever |U| >= 1", "reason": "every unchanged cell is predicted exactly"},
+    "balanced_accuracy": {"value": 0.5, "condition": "|C| >= 1 AND |U| >= 1 (both nonempty)", "formula": "(0 + 1)/2"},
+    "overall_cell_accuracy": {"value": "1 - rho_eff", "formula": "a_W = |U|/N = 1 - |C|/N", "note": "rho_eff = MEASURED effective transformation density (|actual changed cells|/N), not nominal rho"}
+  },
+
+  "operating_table_computed": [
+    {"grid": "5x5 (25 cells)", "rho": 0.1, "C": 2, "U": 23, "a_C": 0.0, "a_U": 1.0, "a_B": 0.5, "a_W": 0.92},
+    {"grid": "5x5", "rho": 0.3, "C": 8, "U": 17, "a_C": 0.0, "a_U": 1.0, "a_B": 0.5, "a_W": 0.68},
+    {"grid": "5x5", "rho": 0.5, "C": 12, "U": 13, "a_C": 0.0, "a_U": 1.0, "a_B": 0.5, "a_W": 0.52},
+    {"grid": "5x5", "rho": 0.7, "C": 18, "U": 7, "a_C": 0.0, "a_U": 1.0, "a_B": 0.5, "a_W": 0.28},
+    {"grid": "5x5", "rho": 0.9, "C": 22, "U": 3, "a_C": 0.0, "a_U": 1.0, "a_B": 0.5, "a_W": 0.12}
+  ],
+
+  "key_scientific_correction": {
+    "prior_draft_claimed": "copy-only changed-cell accuracy COLLAPSES as transformation density increases (a gradual collapse reading)",
+    "corrected": "the strict identity predictor's changed-cell accuracy is ZERO FROM THE FIRST GENUINELY CHANGED CELL — not a gradual decline. There is no collapse curve: it is constant 0 on the changed class at every density where C is nonempty.",
+    "implication_for_d2k": "a_B for a copy predictor is pinned at 0.5 exactly, independent of density: any observed a_B materially different from 0.5 evidences behaviour other than copying (either transformation-above-chance or anti-copy); a_W carries the density signal (1-rho_eff). The rho50-style crossing question must be asked against the IDENTITY BASELINE (a_B=0.5 line), not against chance-level 0.5-on-all-cells."
+  },
+
+  "role": "ANALYTIC negative control — no model inference required to obtain it; any measured instrument is compared AGAINST this line. Theoretical predictions, not measured XCOM results (per Art 15/25).",
+
+  "registry_link": "XCOM-MEASUREMENT-METRIC-SEMANTICS-V2.json gains the baseline row; D2k prereg (executor) gains the baseline-comparison requirement at commit per MD-XLIII Art 16"
+
+}

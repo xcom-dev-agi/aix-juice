@@ -1,0 +1,129 @@
+{
+ "bank_id": "arc-agi-2-eval-first20-pinned",
+ "pinned_utc": "2026-12-14T00:31:54Z",
+ "sha_bank_version": "v4-equals-glob-first20-sorted",
+ "tasks": [
+  "0934a4d8.json",
+  "135a2760.json",
+  "136b0064.json",
+  "13e47133.json",
+  "142ca369.json",
+  "16b78196.json",
+  "16de56c4.json",
+  "1818057f.json",
+  "195c6913.json",
+  "1ae2feb7.json",
+  "20270e3b.json",
+  "20a9e565.json",
+  "21897d95.json",
+  "221dfab4.json",
+  "247ef758.json",
+  "269e22fb.json",
+  "271d71e2.json",
+  "28a6681f.json",
+  "291dc1e1.json",
+  "2b83f449.json"
+ ],
+ "grid_dims": {
+  "0934a4d8.json": {
+   "rows": 9,
+   "cols": 3,
+   "cells": 27
+  },
+  "135a2760.json": {
+   "rows": 29,
+   "cols": 29,
+   "cells": 841
+  },
+  "136b0064.json": {
+   "rows": 19,
+   "cols": 7,
+   "cells": 133
+  },
+  "13e47133.json": {
+   "rows": 30,
+   "cols": 30,
+   "cells": 900
+  },
+  "142ca369.json": {
+   "rows": 18,
+   "cols": 18,
+   "cells": 324
+  },
+  "16b78196.json": {
+   "rows": 30,
+   "cols": 30,
+   "cells": 900
+  },
+  "16de56c4.json": {
+   "rows": 9,
+   "cols": 21,
+   "cells": 189
+  },
+  "1818057f.json": {
+   "rows": 22,
+   "cols": 22,
+   "cells": 484
+  },
+  "195c6913.json": {
+   "rows": 30,
+   "cols": 30,
+   "cells": 900
+  },
+  "1ae2feb7.json": {
+   "rows": 10,
+   "cols": 20,
+   "cells": 200
+  },
+  "20270e3b.json": {
+   "rows": 5,
+   "cols": 10,
+   "cells": 50
+  },
+  "20a9e565.json": {
+   "rows": 2,
+   "cols": 21,
+   "cells": 42
+  },
+  "21897d95.json": {
+   "rows": 30,
+   "cols": 30,
+   "cells": 900
+  },
+  "221dfab4.json": {
+   "rows": 25,
+   "cols": 25,
+   "cells": 625
+  },
+  "247ef758.json": {
+   "rows": 15,
+   "cols": 20,
+   "cells": 300
+  },
+  "269e22fb.json": {
+   "rows": 20,
+   "cols": 20,
+   "cells": 400
+  },
+  "271d71e2.json": {
+   "rows": 26,
+   "cols": 26,
+   "cells": 676
+  },
+  "28a6681f.json": {
+   "rows": 10,
+   "cols": 10,
+   "cells": 100
+  },
+  "291dc1e1.json": {
+   "rows": 18,
+   "cols": 8,
+   "cells": 144
+  },
+  "2b83f449.json": {
+   "rows": 19,
+   "cols": 17,
+   "cells": 323
+  }
+ }
+}

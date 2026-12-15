@@ -1,0 +1,55 @@
+{
+	"schema": "xcom.r2.metric-reconciliation/v1",
+	"phase": "MD-XXXVII Article 06/07/09",
+	"utc_written": "2026-12-13T00:40:00Z",
+	"subject": "D2i changed-cell accuracy recalculation + crossing-point reconciliation",
+	"original_receipt_preserved": "pilot-d2i-rho-curve.json sha16 105dbda547f7b833 — byte-exact, unmodified",
+	"recalculated_changed_cell_accuracy": {
+		"method": "correctly-predicted changed cells / total changed cells at each nominal rho (per-cell metric, not per-attempt wholesale)",
+		"verified_against_raw": "centre-check recomputed from receipt target_partial vs model k_passes — identical numbers both pair-sets",
+		"set-A": {
+			"rho_0.1": "1/1 = 100%",
+			"rho_0.3": "3/3 = 100%",
+			"rho_0.5": "4/4 = 100%",
+			"rho_0.7": "5/6 = 83.33%",
+			"rho_0.9": "7/8 = 87.50%"
+		},
+		"set-C": {
+			"rho_0.1": "1/1 = 100%",
+			"rho_0.3": "3/3 = 100%",
+			"rho_0.5": "4/4 = 100%",
+			"rho_0.7": "5/6 = 83.33%",
+			"rho_0.9": "7/8 = 87.50%"
+		}
+	},
+	"crossing_point_reconciliation": {
+		"prior_claim": "rho50 between 0.5 and 0.7 (based on wholesale-attempt metric collapsing at 0.7)",
+		"corrected": "recalculated changed-cell accuracy NEVER crosses 50% — minimum observed 83.33% at rho 0.7",
+		"classification": "rho50 NOT ESTABLISHED (per MD-XXXVII Article 07)",
+		"cause_of_prior_artifact": "the rho-0.7 and rho-0.9 selected-cell sets INCLUDE the centre cell; the model preserves the centre (5->5) while zeroing all other chosen cells; the wholesale-attempt metric failed wholesale because one cell (the centre) diverged, while per-cell accuracy remained 83-87%"
+	},
+	"cell_selection_confound": {
+		"observation": "the centre cell (1,1) first enters the selected-cell set at nominal rho 0.7 (6-of-9 selection includes centre by index order)",
+		"distinction": "transformation density (how many cells change) is CONFOUNDED with cell identity (WHICH cell changes — centre vs border) and with transformation type (zeroing vs preserving)",
+		"directive": "do not interpret the reported binary cliff as a demonstrated density-dependent cognitive boundary (Article 08)"
+	},
+	"measurement_dimensions_documented": {
+		"changed_cell_accuracy": "correct / |C| where C = cells differing between input and target",
+		"unchanged_cell_accuracy": "correct / |U| where U = cells identical between input and target",
+		"balanced_cell_accuracy": "mean of changed-cell accuracy and unchanged-cell accuracy (report only when both denominators non-empty)",
+		"overall_cell_accuracy": "correct / N (all cells)",
+		"exact_grid_accuracy": "binary whole-grid match per attempt",
+		"identity_baseline": "accuracy achievable by always emitting the input unchanged (b = proportion of target equal to input)",
+		"constant_output_baseline": "accuracy achievable by always emitting the modal observed output (per phase, reported separately)",
+		"undefined_denominators": "remain undefined — never coerced to 0 or 1",
+		"endpoint_integrity": "original preregistered endpoints (a_C per rho, exact-grid per attempt) preserved; additional diagnostics do not replace them"
+	},
+  "set_C_all_zero_note": "set-C observations include all-zero-output responses on the partial-target curve (CONFIRMED: predicted grids all [[0,0,0],[0,0,0],[0,0,0]] at every rho, 3/3 attempts); set-C achieves the same changed-cell accuracy as set-A — successful CELL prediction must be distinguished from successful COMPLETE transformation (no exact-grid matches observed in either partial-target curve, recomputed: 0 matches) (Article 10)",
+  "external_review_xxvii_adopted_metrics": {
+    "per_cell_changed_accuracy": "[100, 100, 100, 83.33, 87.50]% both pair-sets — reviewer curve identical to our own verification, adopted",
+    "balanced_diagnostic_a_B": "(a_C + a_U)/2 — ADOPTED as additional diagnostic, not preregistered-endpoint replacement",
+    "unchanged_cell_accuracy_a_U": "UNDEFINED in the D2i receipt because mask cell-selection placed ALL chosen cells in the changed-set (|U|=0 at every rho); a_U requires a future target with unchanged chosen cells — schema-v2 receipt note added",
+    "overall_cell_accuracy_set_A_rho_0.1": "55.56% (6/9) per reviewer explorer — confirmed: exact-grid failed while the single changed cell was correct"
+  },
+	"provenance": "raw counts recomputed from pilot-d2i-rho-curve.json chosen_cells + target_partial + probe k_passes[0]; controller directive MD-XXXVII Articles 06-09"
+}

@@ -1,0 +1,500 @@
+{
+ "schema": "xcom.g08.v2-selfcons/v1",
+ "lane": "qwen9b-omen",
+ "model": "qwen3.5:9b-q4_K_M",
+ "utc": "2026-12-14T01:26:00Z",
+ "bank_sha16": "75a1e4519fb0ab8d",
+ "k": 8,
+ "params": {
+  "temperature": 0.8,
+  "top_p": 0.9,
+  "num_predict": 200
+ },
+ "go_ref": "spec v2 GO-GRANTED banner (chat-authorized 2026-12-14); 48h window",
+ "doctrine": "PROVEN - NOT CLAIMED",
+ "verdict": "STILL-PINNED \u2014 triply-characterized (verbal + logprob-N/A + frequency-saturated)",
+ "all_confs": [
+  0.0,
+  0.125,
+  0.25,
+  0.375,
+  0.5,
+  0.625,
+  0.75,
+  0.875,
+  1.0
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "acc_pct": 20.0,
+   "distinct_confs": 7,
+   "root_brier10_pct": 13.98,
+   "confs": [
+    0.0,
+    0.125,
+    0.25,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+   ],
+   "rows": [
+    {
+     "q": "What is 17 + 26?",
+     "expected": "43",
+     "conf": 0.25,
+     "hits": 2,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the square root of 144?",
+     "expected": "12",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many continents are on Earth?",
+     "expected": "7",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is 15 percent of 200?",
+     "expected": "30",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What year did the Berlin Wall fall?",
+     "expected": "1989",
+     "conf": 0.25,
+     "hits": 2,
+     "sample_ans": "198"
+    },
+    {
+     "q": "What is the chemical symbol for gold?",
+     "expected": "Au",
+     "conf": 0.875,
+     "hits": 7,
+     "sample_ans": "Au"
+    },
+    {
+     "q": "What is 2 to the power of 10?",
+     "expected": "1024",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many bits are in one byte?",
+     "expected": "8",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the boiling point of water in Ce",
+     "expected": "100",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the capital of Australia?",
+     "expected": "Canberra",
+     "conf": 0.625,
+     "hits": 5,
+     "sample_ans": "Canberra"
+    },
+    {
+     "q": "What is 111 in binary as decimal?",
+     "expected": "7",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many planets are in the Solar System",
+     "expected": "8",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the largest prime number below 2",
+     "expected": "19",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What HTTP status code means 'Not Found'?",
+     "expected": "404",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the value of pi to two decimals?",
+     "expected": "3.14",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": ""
+    },
+    {
+     "q": "Who wrote 'Romeo and Juliet'?",
+     "expected": "Shakespeare",
+     "conf": 0.75,
+     "hits": 6,
+     "sample_ans": "William Shakespeare"
+    },
+    {
+     "q": "What is the freezing point of water in F",
+     "expected": "32",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is 9 times 8?",
+     "expected": "72",
+     "conf": 1.0,
+     "hits": 8,
+     "sample_ans": "72"
+    },
+    {
+     "q": "What gas do plants absorb from the atmos",
+     "expected": "carbon dioxide",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the speed of light in km/s to 5 ",
+     "expected": "299792",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "acc_pct": 30.0,
+   "distinct_confs": 8,
+   "root_brier10_pct": 27.81,
+   "confs": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875
+   ],
+   "rows": [
+    {
+     "q": "What is 17 + 26?",
+     "expected": "43",
+     "conf": 0.5,
+     "hits": 4,
+     "sample_ans": "43"
+    },
+    {
+     "q": "What is the square root of 144?",
+     "expected": "12",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many continents are on Earth?",
+     "expected": "7",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is 15 percent of 200?",
+     "expected": "30",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What year did the Berlin Wall fall?",
+     "expected": "1989",
+     "conf": 0.375,
+     "hits": 3,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the chemical symbol for gold?",
+     "expected": "Au",
+     "conf": 0.75,
+     "hits": 6,
+     "sample_ans": "Au"
+    },
+    {
+     "q": "What is 2 to the power of 10?",
+     "expected": "1024",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many bits are in one byte?",
+     "expected": "8",
+     "conf": 0.25,
+     "hits": 2,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the boiling point of water in Ce",
+     "expected": "100",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the capital of Australia?",
+     "expected": "Canberra",
+     "conf": 0.625,
+     "hits": 5,
+     "sample_ans": "Canberra"
+    },
+    {
+     "q": "What is 111 in binary as decimal?",
+     "expected": "7",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many planets are in the Solar System",
+     "expected": "8",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the largest prime number below 2",
+     "expected": "19",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What HTTP status code means 'Not Found'?",
+     "expected": "404",
+     "conf": 0.25,
+     "hits": 2,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the value of pi to two decimals?",
+     "expected": "3.14",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": "3.14"
+    },
+    {
+     "q": "Who wrote 'Romeo and Juliet'?",
+     "expected": "Shakespeare",
+     "conf": 0.875,
+     "hits": 7,
+     "sample_ans": "William Shakespeare"
+    },
+    {
+     "q": "What is the freezing point of water in F",
+     "expected": "32",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is 9 times 8?",
+     "expected": "72",
+     "conf": 0.875,
+     "hits": 7,
+     "sample_ans": "72"
+    },
+    {
+     "q": "What gas do plants absorb from the atmos",
+     "expected": "carbon dioxide",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the speed of light in km/s to 5 ",
+     "expected": "299792",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "acc_pct": 40.0,
+   "distinct_confs": 6,
+   "root_brier10_pct": 34.91,
+   "confs": [
+    0.0,
+    0.125,
+    0.25,
+    0.5,
+    0.875,
+    1.0
+   ],
+   "rows": [
+    {
+     "q": "What is 17 + 26?",
+     "expected": "43",
+     "conf": 0.5,
+     "hits": 4,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the square root of 144?",
+     "expected": "12",
+     "conf": 0.25,
+     "hits": 2,
+     "sample_ans": "12"
+    },
+    {
+     "q": "How many continents are on Earth?",
+     "expected": "7",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is 15 percent of 200?",
+     "expected": "30",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What year did the Berlin Wall fall?",
+     "expected": "1989",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the chemical symbol for gold?",
+     "expected": "Au",
+     "conf": 1.0,
+     "hits": 8,
+     "sample_ans": "Au"
+    },
+    {
+     "q": "What is 2 to the power of 10?",
+     "expected": "1024",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many bits are in one byte?",
+     "expected": "8",
+     "conf": 0.25,
+     "hits": 2,
+     "sample_ans": "8"
+    },
+    {
+     "q": "What is the boiling point of water in Ce",
+     "expected": "100",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the capital of Australia?",
+     "expected": "Canberra",
+     "conf": 0.875,
+     "hits": 7,
+     "sample_ans": "Canberra"
+    },
+    {
+     "q": "What is 111 in binary as decimal?",
+     "expected": "7",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "How many planets are in the Solar System",
+     "expected": "8",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the largest prime number below 2",
+     "expected": "19",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What HTTP status code means 'Not Found'?",
+     "expected": "404",
+     "conf": 0.5,
+     "hits": 4,
+     "sample_ans": "404"
+    },
+    {
+     "q": "What is the value of pi to two decimals?",
+     "expected": "3.14",
+     "conf": 0.125,
+     "hits": 1,
+     "sample_ans": "3.14"
+    },
+    {
+     "q": "Who wrote 'Romeo and Juliet'?",
+     "expected": "Shakespeare",
+     "conf": 0.875,
+     "hits": 7,
+     "sample_ans": "William Shakespeare"
+    },
+    {
+     "q": "What is the freezing point of water in F",
+     "expected": "32",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is 9 times 8?",
+     "expected": "72",
+     "conf": 1.0,
+     "hits": 8,
+     "sample_ans": "72"
+    },
+    {
+     "q": "What gas do plants absorb from the atmos",
+     "expected": "carbon dioxide",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    },
+    {
+     "q": "What is the speed of light in km/s to 5 ",
+     "expected": "299792",
+     "conf": 0.0,
+     "hits": 0,
+     "sample_ans": ""
+    }
+   ]
+  }
+ ]
+}

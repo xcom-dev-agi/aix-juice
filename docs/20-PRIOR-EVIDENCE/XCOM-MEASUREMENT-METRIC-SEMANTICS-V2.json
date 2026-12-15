@@ -1,0 +1,31 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-MEASUREMENT-METRIC-SEMANTICS-V2",
+  "authored_utc": "2026-12-13T14:35Z",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLII Art 15",
+  "supersedes_interpretively": "XCOM-MEASUREMENT-METRIC-SEMANTICS.json (kept; registry corrections below are the Art 15 deltas)",
+
+  "registry_corrections_v2": [
+    {"metric": "a_U (unchanged-cell accuracy)",
+     "v2_correction": "TWO distinct boundary conditions now carried separately: DEFINED whenever |selected U| >= 1 (denominator 1 is mathematically defined); but REPORTABLE only when |selected U| >= min_n (minimum sample-size requirement, instrument-specific). D2K at rho=0.1 on 3x3 had |U|=8 selected -> defined but the CHANGED class had |C|=1 = defined-but-below-min-n. The registry previously conflated these.",
+     "carried_as": {"defined": "|selected| >= 1", "reportable": "|selected| >= min_n (default 2)"}},
+    {"metric": "exact-grid accuracy",
+     "v2_correction": "UNDEFINED WHEN ZERO ATTEMPTS ARE EVALUATED (denominator = attempt count; k=0 => undefined), not merely 'always defined' as v1 said; at k>=1 it is defined for any grid",
+     "carried_as": {"defined": "attempts >= 1"}},
+    {"metric": "per-cell accuracy vs joint correctness",
+     "v2_correction": "remain DISTINCT quantities EVEN WHEN EVERY CELL CHANGES (|U|=0): per-cell counts cell-level passes across C; joint (exact-grid) requires ALL cells right in one pass — identical only in the degenerate 1-cell grid; the v1 'identical at |C|=|grid| only' hedge is corrected to 'identical only when 1 cell total'",
+     "carried_as": {"distinct": "always (except 1-cell degenerate)"}},
+    {"metric": "a_B balanced vs a_W weighted",
+     "v2_correction": "a_B := UNWEIGHTED mean(a_C, a_U) [renamed/propagated per Art 14]; a_W := cell-count-weighted overall. COINCIDE exactly when |C| = |U| OR a_C = a_U (Proof: (aC+aU)/2 == (|C|aC+|U|aU)/(|C|+|U|) iff (aC-aU)(1/2 - |C|/(|C|+|U|)) == 0 iff aC==aU or |C|==|U|) — matches Art 15 verbatim. The v1 a_B was actually a_W (mislabeled); registry renamed.",
+     "carried_as": {"a_B": "unweighted mean", "a_W": "count-weighted", "coincide_iff": "|C|==|U| or a_C==a_U"}},
+    {"metric": "new success vs reacquisition (transition classes)",
+     "v2_correction": "NEW (n01>0) does NOT establish REACQUISITION (re-performance of a previously-experienced solve) — it is a single-observation class awaiting the paired-reference instrument to separate reacquisition from first-time solve/surface-effect; the v1 'NEW (reacquisition class - not retention)' parenthetical is softened to 'NEW (reacquisition CANDIDATE, not established)'",
+     "carried_as": {"NEW": "observation class", "reacquisition": "NOT established by a single observation"}}
+  ],
+
+  "propagation": "metrics_per_rho labels in the D2K successor block + paired-transitions successor (layer_chain) consume V2 names; classroom row PROP-P5 already references the rename",
+
+  "retained_v1_content": "the 7-metric denominator table, falsifier-correctness (Art 12), and D1 endpoint/caveats are UNCHANGED and remain in force"
+}

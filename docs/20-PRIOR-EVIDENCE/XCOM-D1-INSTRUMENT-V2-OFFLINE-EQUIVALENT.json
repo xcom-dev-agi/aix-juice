@@ -1,0 +1,68 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "spec_id": "XCOM-D1-INSTRUMENT-V2-OFFLINE-EQUIVALENT",
+  "class": "MD-XXXIX Art 07 instrument decision (c) STAGED-for-controller-approval - zero execution until controller countersign",
+  "authored_utc": "2026-12-13T12:45:00Z",
+  "author": "AGENT-AIX",
+  "controller_decision_requested": "Art 07 instrument choice + P3 campaign GO (two countersigns, one instrument)",
+
+  "what_changes_vs_fired_v1": {
+    "v1_defects_addressed": [
+      "exec() of model code in empty namespace (REPLACED: sub-vm-free static analysis surface)",
+      "regex fallback exec'd the WHOLE response (REPLACED: exact-function-only extraction, refuse otherwise)",
+      "zero rlimits/timeouts (REPLACED: resource-limited subprocess with 10s wall, and NO exec of generated code at all - see surface choice)",
+      "model tag mismatch v qwen3.5:9b (REPLACED: same tag as immediate receipt qwen3.5:9b on the SAME Ollama lane, digest recorded)",
+      "re-presents train pairs (REPLACE-COVERED: construct split below - two arms)",
+      "hardcoded task identifier (REPLACED: runtime byte-compare vs RECEIPTS-V2/HOLDOUT_SHA-V2 full sha256, refuse-on-mismatch)",
+      "run-start timestamp as completion (REPLACED: per-task started_utc/completed_utc + receipt persistence timestamp)"
+    ]
+  },
+
+  "surface_choice": {
+    "name": "static-reference-surface (NO code generation, NO exec)",
+    "rationale": "Art 07 requires verifiable runtime isolation. The cheapest verifiable isolation is ELIMINATING dynamic code execution entirely: the model ANSWERS a multiple-choice/completion question about the transformation instead of emitting Python. Scoring = exact string comparison. Zero generated code ever parsed or run. Resource accounting trivial (single Ollama call). This isolates RETENTION-OF-TRANSFORMATION-KNOWLEDGE (the construct) instead of mixed coding-skill.",
+    "arms": {
+      "A_reference_free": "rule name + per-rule natural-language description ONLY; NO train pairs shown. Solved = model maps test_in onto correct test_out given only the rule description. Isolates RETAINED RULE KNOWLEDGE (no renewed examples).",
+      "B_reference_shown": "v1-equivalent presentation (train pairs shown, model picks among candidate outputs). Measures repeated/reference-assisted re-solve for the paired delta."
+    },
+    "construct_matrix": "ArmA pass = retained-acquisition candidate; ArmB pass && ArmA fail = reference-assisted/reacquisition; both fail = lost; both pass = retention confirmed. Item-level transition matrix computed per PAIR as before (Art 11)."
+  },
+
+  "prompt_design_rules_included": {
+    "rule_1_convention": "State spatial orientation explicitly per rule (measured basis: h-rot90 unsolved without the note, solved with it - probe, INDEX-signed 2026-12-13).",
+    "rule_2_fixed_point": "Include one identity-example pair in candidate distractors so 'output may equal input' is demonstrated, not assumed (measured basis: h-swapc fixed_point_violated - FIXEDPOINT-SWEEP 270fd23af84ee48a)."
+  },
+
+  "isolation_properties": {
+    "generated_code_execution": "NONE (static comparison surface)",
+    "subprocess_model_calls": "Ollama HTTP only; num_predict bound 200; 60s per-call timeout",
+    "task_integrity": "byte-compare load-time tasks against HOLDOUT_SHA-V2; abort rc=5 on mismatch",
+    "model_digest": "recorded from /api/tags at run start (both immediate tag qwen3.5:9b)",
+    "receipt": "phase=D1-retest-v2, per-task armA/armB, started/completed per task, resource wall totals, task_sha_verified=true"
+  },
+
+  "de_arm_contract": {
+    "trigger": "this spec ships WITH the instrument; the firing watcher is created ONLY at P3 GO and references this spec_id",
+    "rule": "any Art-07-style blocking decision on the instrument MUST, in the same motion, remove its cron entry or touch /tmp/xcom-<phase>-watch-dearmed (d1-watch.sh pattern: marker-first exit)",
+    "existing_watchers_audited": {
+      "d1_watch_cron_10min": "STILL ARMED on OMEN (self-retires on adjudication marker only) - de-armed by the marker /tmp/xcom-d1watch-dearmed + crontab line removal AT P3-GO, not before (it is the chain owner)",
+      "d1_index_notarize_cron_hourly": "idempotent, one-shot on receipt presence - safe to keep (it now PASSes the fixed stub-guard)",
+      "d1_storm_class": "no other instrument watchers found on laptop/OMEN/M1 (pgrep sweep 2026-12-13T12:50Z clean)"
+    }
+  },
+
+  "success_thresholds": {
+    "preregistered_aggregate_ratio": "retest_correct(armA) / immediate_correct(6) vs 0.90 formal / 0.85 exploratory - PRESERVED (Art 10)",
+    "item_level": "R_item = |S0 intersection retest_solved(armA)| / |S0|, reported separately (Art 11); discrete 1/6 increments documented (Art 12)",
+    "interval": "24h from the NEW acquisition receipt (this v2 run is the new S0-anchor receipt: acquisition now, retest +24h) - the Art 13 provenance gap closes by construction"
+  },
+
+  "g_status_effects_if_RUN_and_PASSED": {
+    "g04_retention": "aggregate OR item-level pass under THIS instrument = G04 evidence (Art 17: automated RETAINED label alone is not; THIS receipt chain is)",
+    "g08_isolation": "closes by construction (no exec surface to isolate)",
+    "r2": "still requires G01-G10 AND-verdict + transfer instrument (G-campaign remains controller-countersigned)"
+  },
+
+  "boundaries": "no training, no self-modification, no deployment, no permission expansion (Art 23); the instrument runner touches Ollama :11434 only and writes /srv/data/xcom-science/r2-bg/*"
+}

@@ -1,0 +1,32 @@
+{
+ "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334. All rights reserved.",
+ "preregistration": "E2-rerun-information-matched-baseline (MD-XXVI Art. 03 remedy)",
+ "committed_utc": "2026-12-12T09:55:00Z",
+ "defect_being_corrected": "XCOM-E2-BASELINE-DEFECT-RECORD.md — the archived baseline arm sent a system-only prompt with NO train pairs / NO test input, while the program arm received build_prog_messages(task) with full task information. Source-verified 2026-12-12.",
+ "suspended_reading": "+35 pp / +60 pp comparative deltas (E2 + holdout) — suspended per MD-XXVI Art. 03/04; receipts preserved as observations",
+ "design": {
+  "arm_B_corrected_baseline": {
+   "task_input": "IDENTICAL to program arm — TRAIN PAIRS + TEST INPUT via the same fmt_pairs/fmt_grid rendering",
+   "response_format": "direct grid answer (one row per line, digits space-separated) — same as the old baseline",
+   "attempts": "1 generation per task (same budget as old baseline)",
+   "grading": "grid_correct (same as old baseline)",
+   "traces": "FULL runtime prompt+response traces captured per call (so grading provenance is no longer inferred)"
+  },
+  "arm_P_unchanged": "program arm re-run verbatim from xhib-gia-programs.py build_prog_messages(task), k=3, same model",
+  "model_lane": "qwen3.5:9b-q4_K_M @ omen (900s cold-load-tolerant timeouts per lesson 0995cc7f2f9d26de)",
+  "task_sets": [
+   "embedded de03d2101e75e5f9",
+   "holdout-v2 814706fa23fa6ed7"
+  ],
+  "n": "20 embedded + 10 holdout-v2"
+ },
+ "hypotheses": {
+  "H_baseline_restored": "corrected baseline > 0 substantially (>= 15%) -> the old +35pp reading was scaffold+information confounded; the honest delta is (program arm) - (corrected baseline), recorded with its own Wilson CI",
+  "H_baseline_stays_low": "corrected baseline ~0 -> the program-validity gate + response-representation explain most of the gap and the scaffold effect is REAL but must be re-stated as scaffold-assisted (program execution + representation), not information-assisted",
+  "H_partial": "corrected baseline 1-15% -> split attribution: record the split explicitly (information access vs scaffold)"
+ },
+ "interpretation_rule": "the +35pp figure is RETIRED either way — it is replaced by the measured delta with its own CI; neither outcome restores the old number. The corrected delta becomes the new comparative claim (with CI), and the old receipts stay preserved as the defect record.",
+ "resource_fields": "every call records prompt tokens, completion tokens, total, latency, timeout class (per XCOM-R2-RESOURCE-GAPS required-fields list)",
+ "anti_retrofit": "committed before the run; thresholds = none (this is a delta measurement, not a threshold gate)",
+ "cost_estimate": "~40-60 min of 9b (20+10 tasks x 2 arms, plus trace capture)"
+}

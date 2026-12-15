@@ -1,0 +1,59 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-FIXEDPOINT-SWEEP-ADJUDICATION-V2",
+  "authored_utc": "2026-12-13T14:15Z",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLII Art 07/08/09",
+  "layer_chain": {"prev": "pilot-fixedpoint-sweep.json (270fd23af84ee48a) + v1 provenance review (XCOM-FIXEDPOINT-SWEEP-PROVENANCE-REVIEW.md)", "reason": "Art 07 successor adjudication: 2 of 4 probe inputs fail the canonical fixed-point property"},
+
+  "canonization": {
+    "task_file": "gia-holdout-v2-tasks.json",
+    "sha256": "814706fa23fa6ed77deaa202ee5a92237efe8fedcc6279daa854fa5dcc0eed63",
+    "canonical_defs_used": {
+      "h-rot180": "F(g) = rot180(g); fixed point: 180-degree-symmetric grid",
+      "h-fliplr": "F reverses the columns of each row; fixed point: row-palindromic grid",
+      "h-swapc": "F transposes; fixed point: symmetric matrix",
+      "h-invert": "F(x) = 9 - x per cell on integer alphabet {0,...,9}; fixed point: x = 4.5 -> ABSENT on the specified domain"
+    }
+  },
+
+  "adjudication_per_sweep_row": [
+    {"task": "h-rot180", "sweep_input": "[[7,2],[2,7]]", "probe_input_is_canonical_fixed_point": true,
+     "recomputed": "rot180 == input (verified programmatically)",
+     "verdict": "VALID PROBE — observation recorded: model preserved a genuine fixed point (identity-preservation stands for this row, single-prompt evidence only)"},
+    {"task": "h-fliplr", "sweep_input": "[[3,4],[3,4]]", "probe_input_is_canonical_fixed_point": false,
+     "recomputed": "fliplr -> [[4,3],[4,3]] != input",
+     "verdict": "INVALID PROBE — probe construction error; any model output on a non-fixed-point input cannot produce an identity-preservation observation. The model's response is INDETERMINATE (not a model failure). Correct example would be [[3,3],[4,4]] (verified: fliplr == input)."},
+    {"task": "h-swapc", "sweep_input": "[[1,0],[0,1]]", "probe_input_is_canonical_fixed_point": true,
+     "recomputed": "swapc == input (verified)",
+     "verdict": "VALID PROBE — observation recorded (identity-preservation stands for this row, single-prompt evidence only)"},
+    {"task": "h-invert", "sweep_input": "[[9,9]]", "probe_input_is_canonical_fixed_point": false,
+     "recomputed": "F(x)=9-x => F(9)=0; expected output [[0,0]]; NO fixed point exists on alphabet {0..9} since 4.5 not integer",
+     "verdict": "INVALID PROBE — structurally impossible ON THE SPECIFIED DOMAIN (Art 08 class; not derivation-deferred: 4.5 ∉ {0..9} is a proof, not a deferral). The sweep's reported 'identity preserved' is MATHEMATICALLY INCORRECT. Model response on the input [[9,9]] is a transformation observation, not a fixed-point observation."}
+  ],
+
+  "score_summary": {
+    "reported_identity_preserved": 4,
+    "probes_passing_canonical_fixed_point_property": 2,
+    "invalid_probe_construction": 2,
+    "model_failure_count": "0 attributable (no valid-probe row failed)",
+    "permitted_publication_claim": "2/2 valid-probe identity preservation, single-prompt, teaching-pair primed",
+    "forbidden_claims": [
+      "'4/4 validated fixed-point performance'",
+      "converting 2 invalid probes into an accuracy denominator (2/4 or any ordinary accuracy reading)",
+      "competence credit of any kind"
+    ]
+  },
+
+  "classification_corrections_by_art08": {
+    "h-invert": "structurally impossible on the specified integer alphabet (RECLASSIFIED: the v1 'tested+preserved' row is superseded; the structurally-impossibility is itself the scientific content — an involution need not have a fixed point)",
+    "h-fliplr": "probe-invalid (input not palindromic); correct example documented [[3,3],[4,4]]",
+    "h-rot180": "unchanged — valid",
+    "h-swapc": "unchanged — valid"
+  },
+
+  "execution_provenance_note_art10": "The retraction scope: 'different recorded pred values' in the sweep demonstrated per-rule responses but does NOT by itself prove executed inference (Review XXXII Art 10 boundary). Provenance ladder for successor sweeps: reported execution < telemetry < raw response evidence < independent reproduction. The earlier 'EXECUTED-INFERENCE' statement is DOWNGRADED to 'REPORTED EXECUTION with per-rule output signature' pending raw-response capture in successor probes.",
+
+  "instrument_consequence": "Any future fixed-point probe MUST construct inputs by canonical derivation from the task-file rule definition + oracle-validation gate (XCOM-MATHEMATICAL-ORACLE-VALIDATION.md) BEFORE the call; a probe whose input fails its own property is recorded INVALID, never as a model observation."
+}

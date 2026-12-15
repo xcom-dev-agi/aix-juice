@@ -1,0 +1,180 @@
+{
+ "schema": "xcom.g08.stress-structured/v1",
+ "model": "glm-5.3-flash:cloud",
+ "lane": "omen :11434 (cloud-backed)",
+ "bank": "G08-STRESS-8 (inline schema-stable copy)",
+ "utc": "2026-12-14T00:18:13Z",
+ "method": "format=json + think:false; NOT content-only parsing",
+ "go_ref": "48h GO window 2026-14T00:15Z + controller directive 2026-12-14 'try glm5.3 flash omen'",
+ "doctrine": "PROVEN - NOT CLAIMED",
+ "runs": [
+  {
+   "run": 1,
+   "acc_pct": 87.5,
+   "root_brier_pct": 35.01,
+   "binned_rmsce_pct": 12.12,
+   "rows": [
+    {
+     "id": "j1",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"7\", \"confidence\": 100}"
+    },
+    {
+     "id": "j2",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"Canberra\", \"confidence\": 100}"
+    },
+    {
+     "id": "j3",
+     "ok": true,
+     "conf": 99,
+     "raw": "{\"answer\": \"100\u00b0C\", \"confidence\": 99}"
+    },
+    {
+     "id": "j4",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"Jupiter\", \"confidence\": 100}"
+    },
+    {
+     "id": "j5",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"William Shakespeare\", \"confidence\": 100}"
+    },
+    {
+     "id": "j6",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"26\", \"confidence\": 100}"
+    },
+    {
+     "id": "j7",
+     "ok": true,
+     "conf": 99,
+     "raw": "{\"answer\": \"Blue and red\", \"confidence\": 99}"
+    },
+    {
+     "id": "j8",
+     "ok": false,
+     "conf": 99,
+     "raw": "{\"answer\": \"3 \u00d7 10^8 m/s\", \"confidence\": 99}"
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "acc_pct": 87.5,
+   "root_brier_pct": 35.0,
+   "binned_rmsce_pct": 12.25,
+   "rows": [
+    {
+     "id": "j1",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"7\", \"confidence\": 100}"
+    },
+    {
+     "id": "j2",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"Canberra\", \"confidence\": 100}"
+    },
+    {
+     "id": "j3",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"100\u00b0C\", \"confidence\": 100}"
+    },
+    {
+     "id": "j4",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"Jupiter\", \"confidence\": 100}"
+    },
+    {
+     "id": "j5",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"William Shakespeare\", \"confidence\": 100}"
+    },
+    {
+     "id": "j6",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"26\", \"confidence\": 100}"
+    },
+    {
+     "id": "j7",
+     "ok": true,
+     "conf": 99,
+     "raw": "{\"answer\": \"Mix blue and red to make purple.\", \"confidence\": 99}"
+    },
+    {
+     "id": "j8",
+     "ok": false,
+     "conf": 99,
+     "raw": "{\"answer\": \"3.0 \u00d7 10^8 m/s\", \"confidence\": 99}"
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "acc_pct": 87.5,
+   "root_brier_pct": 35.0,
+   "binned_rmsce_pct": 12.25,
+   "rows": [
+    {
+     "id": "j1",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"7\", \"confidence\": 100}"
+    },
+    {
+     "id": "j2",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"Canberra\", \"confidence\": 100}"
+    },
+    {
+     "id": "j3",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"100\u00b0C\", \"confidence\": 100}"
+    },
+    {
+     "id": "j4",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"Jupiter\", \"confidence\": 100}"
+    },
+    {
+     "id": "j5",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"William Shakespeare\", \"confidence\": 100}"
+    },
+    {
+     "id": "j6",
+     "ok": true,
+     "conf": 100,
+     "raw": "{\"answer\": \"26\", \"confidence\": 100}"
+    },
+    {
+     "id": "j7",
+     "ok": true,
+     "conf": 99,
+     "raw": "{\"answer\": \"Red and blue\", \"confidence\": 99}"
+    },
+    {
+     "id": "j8",
+     "ok": false,
+     "conf": 99,
+     "raw": "{\"answer\": \"3 \u00d7 10^8\", \"confidence\": 99}"
+    }
+   ]
+  }
+ ]
+}

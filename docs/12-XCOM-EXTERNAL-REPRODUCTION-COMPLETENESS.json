@@ -1,0 +1,19 @@
+{
+  "schema": "xcom.external.repro-completeness/v1",
+  "utc": "2026-12-14T15:00:00Z",
+  "review": "XXXVI Art 15",
+  "verdict": "NO STANDALONE REPRODUCTION CLAIM — required artefacts incomplete",
+  "present_in_pack_v1.1": {
+    "instruments": ["g08-v2-hybrid.py (oracle-coupled to in-house bank; runs standalone)", "arc-gen6.py (runner, scrubbed lane; bank paths estate-internal)", "arc-bank-pinned-20.json (task-id manifest WITHOUT per-file hashes)"],
+    "receipts": 9, "preregistrations": 5
+  },
+  "missing_for_independent_reproduction": [
+    {"gap": "ARC bank task FILES", "state": "corpus on OMEN under gated acquisition; pack contains ids only", "resolution": "official-source acquisition instructions (arcprize.org datasets) + expected per-file sha256 table in bank manifest v2 (V1.2 extension)"},
+    {"gap": "G08 bank content", "state": "in-house 20 items NOT in pack (questions only implied by receipt fields)", "resolution": "export bank JSON with per-question acceptance criteria (Art-12 oracle classes) OR declare bank-internal and remove reproduction claim for that instrument"},
+    {"gap": "oracle/evaluator separation", "state": "single-file runners couple solver and evaluator", "resolution": "V1.2 instruments per ORACLE-ISOLATION-SPEC (solver+evaluator as separate files)"},
+    {"gap": "frozen sampling configs", "state": "temperature/num_predict recorded SOME receipts", "resolution": "full options block per receipt (successor format)"},
+    {"gap": "environment pinning", "state": "model tags recorded, Ollama build versions not carried in pack", "resolution": "add ollama version + quantisation family to receipt schema"}
+  ],
+  "redistribution_note": "where corpora are license-restricted, authoritative acquisition instructions + expected digests substitute for shipped files (Art 15)",
+  "claim_language_until_complete": "reproduction guide 09 continues to describe the METHOD; no standalone-reproduction claim is made anywhere in the pack"
+}

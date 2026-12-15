@@ -1,0 +1,66 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-MEASUREMENT-METRIC-SEMANTICS",
+  "authored_utc": "2026-12-13T11:52Z",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLI Art 11 + Art 12",
+  "purpose": "ONE name = ONE mathematical quantity. Register of every metric in the D-series, its exact denominator, and the confusion pairs that Reviews XXVII/XXIX/XXXI flagged.",
+
+  "metric_registry": [
+    {
+      "metric": "changed-cell accuracy (a_C)",
+      "definition": "mean over SELECTED cells in the changed set C of indicator(cell_transformed_as_expected); denom = |selected C| only",
+      "undefined_when": "|selected C| = 0",
+      "confused_with": "exact-grid accuracy (identical at |C|=|grid| only)"
+    },
+    {
+      "metric": "unchanged-cell accuracy (a_U)",
+      "definition": "mean over SELECTED cells in the unchanged set U of indicator(cell_preserved_exactly); denom = |selected U| only",
+      "undefined_when": "|selected U| = 0 (the D2i defect: at every original rho, selected cells were all in C)",
+      "confused_with": "a_C (different evidence: preservation vs transformation)"
+    },
+    {
+      "metric": "equal-class balanced accuracy (a_B)",
+      "definition": "unweighted mean of a_C and a_U (the two classes contribute equally REGARDLESS of class size)",
+      "undefined_when": "either class size = 0",
+      "confused_with": "cell-count-weighted overall accuracy (different weighting; a_B == weighted only when |C| = |U|)"
+    },
+    {
+      "metric": "cell-count-weighted overall accuracy",
+      "definition": "sum(|C|*a_C + |U|*a_U) / (|C|+|U|), computed on MEASURED class sizes per sample",
+      "undefined_when": "|C|+|U| = 0",
+      "confused_with": "a_B and with plain overall accuracy on ALL cells (which includes never-selected cells — a different population again)"
+    },
+    {
+      "metric": "exact-grid accuracy",
+      "definition": "fraction of k-passes where the FULL predicted grid equals target; all-or-nothing per pass",
+      "undefined_when": "none (always defined)",
+      "confused_with": "per-cell accuracy (a single wrong cell fails exact-grid but may still score >0 per-cell)"
+    },
+    {
+      "metric": "retention ratio (aggregate, D1 legacy endpoint)",
+      "definition": "delayed_correct_count / immediate_correct_count; PRESERVED as preregistered (MD-XXXIX Art 10); denom hardcoded 6 pending provenance verification",
+      "undefined_when": "immediate_correct = 0 (RIGOUR-POLICY)",
+      "confused_with": "item-level retention R_item = |S0 ∩ St| / |S0| (distinct: aggregate conflates reacquisition)"
+    },
+    {
+      "metric": "item-level retention (R_item, paired diagnostic)",
+      "definition": "|S0 ∩ St| / |S0| over the transition matrix; discrete 1/|S0| increments; |S0|=6 → 5/6=83.33 fails BOTH thresholds, thresholds indistinguishable at this denominator (MD-XXXIX Art 12)",
+      "undefined_when": "|S0| = 0",
+      "confused_with": "reacquisition rate A = n01/(n01+n00); new solves are NOT retention evidence"
+    }
+  ],
+
+  "falsifier_correctness_note_art12": [
+    "A future experiment differing from the XXVII RECALCULATED a_C-per-rho curve does NOT invalidate the historical arithmetic: the 2002-… recalc was numerically correct for the metric it defined (per-cell accuracy on all-|C| selections); what it lacked was CONSTRUCT VALIDITY for 'rho50 boundary' claims (selection confound) and COMPARABILITY with any balanced design.",
+    "Classification therefore: D2i historical numbers = NUMERICALLY CORRECT / CONSTRUCT-INVALID for rho50; D2K corrected prospective falsifier = valid design PENDING feasibility fix (see XCOM-D2K-DESIGN-FEASIBILITY.json).",
+    "Corrected prospective falsifier spec = the D2K prereg ONCE its operating points are rescaled; no retrospective protocol edit of D2i."
+  ],
+
+  "closure_ladder_applied_here": {
+    "D2i metric semantics": "VERIFIED REMEDIATED (reconciled + re-derived + reviewed twice; still not a VALID rho50 instrument)",
+    "D2K feasibility": "DOCUMENTED (infeasibility measured; resolution pending controller pick)",
+    "D1 retention": "SCIENTIFICALLY not established; measured negative stands; instrument-improvement claim retracted per MD-XLI Art 05"
+  }
+}

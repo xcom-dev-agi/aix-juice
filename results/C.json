@@ -1,0 +1,172 @@
+{
+  "arm": "C",
+  "model": "glm-5.3-flash:cloud",
+  "n": 6,
+  "budget": 32768,
+  "think": false,
+  "pass1": 3,
+  "pass2": 4,
+  "parse_ok": 11,
+  "shape_ok": 10,
+  "rows": [
+    {
+      "task": "00576224.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 342
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 342
+        }
+      ]
+    },
+    {
+      "task": "009d5c81.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 4827
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 4827
+        }
+      ]
+    },
+    {
+      "task": "00dbd492.json",
+      "pass2": false,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": false,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 3296
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": false,
+          "shape": false,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 3296
+        }
+      ]
+    },
+    {
+      "task": "03560426.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": false,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 1701
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 1701
+        }
+      ]
+    },
+    {
+      "task": "05a7bcf2.json",
+      "pass2": false,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "not-grid",
+          "exact": false,
+          "shape": false,
+          "done_reason": "length",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 13181
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": false,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 13181
+        }
+      ]
+    },
+    {
+      "task": "0607ce86.json",
+      "pass2": true,
+      "attempts": [
+        {
+          "temperature": 0.2,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 7337
+        },
+        {
+          "temperature": 0.7,
+          "status": "ok",
+          "exact": true,
+          "shape": true,
+          "done_reason": "stop",
+          "max_tokens": 32768,
+          "prompt_tokens_est": 7337
+        }
+      ]
+    }
+  ],
+  "budget_events": [
+    {
+      "gate": "BUDGET_EVENT",
+      "arm": "C",
+      "task": "05a7bcf2.json",
+      "think_len": 77846,
+      "budget": 32768,
+      "ratio": 0.594,
+      "severity": "SOFT-WARN"
+    }
+  ],
+  "delta_vs_ref": {
+    "pass2": 2,
+    "parse": 6
+  }
+}

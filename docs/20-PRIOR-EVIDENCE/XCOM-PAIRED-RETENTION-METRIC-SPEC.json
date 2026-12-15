@@ -1,0 +1,63 @@
+{
+  "schema": "xcom.d1.paired-retention-metric-spec/v1",
+  "directive": "MD-XXXIX Articles 10-12",
+  "utc": "2026-12-13T01:30:00Z",
+  "author": "AGENT-AIX",
+
+  "original_preregistered_endpoint": {
+    "definition": "delayed_correct_count / immediate_correct_count",
+    "immediate_denominator": 6,
+    "denominator_provenance": "RECEIPTS-V2/xhib-gia-holdout-v2.json (utc 2026-12-12T02:39:03Z): 10 holdout tasks, acc_prog 0.6 -> 6 initially-solved; holdout_sha 814706fa23fa6ed7",
+    "preserved": true,
+    "not_retrospectively_replaced": true,
+    "scientific_limitations": [
+      "aggregate ratio conflates retained, lost and newly-successful items",
+      "denominator 6 makes the ratio irreducibly discrete: increments of 1/6 only",
+      "the immediate arm ran model qwen3.5:9b; comparability to any retest arm depends on Art 08 instrument identity"
+    ]
+  },
+
+  "paired_transition_analysis": {
+    "unit": "task item (n=10 holdout tasks)",
+    "classes": {
+      "RR": "initially solved AND retest solved   -> retained",
+      "RL": "initially solved AND retest failed   -> lost",
+      "NR": "initially failed AND retest solved   -> new success (reacquisition OR lucky-solve; NOT evidence of retention)",
+      "NN": "initially failed AND retest failed   -> consistently failed"
+    },
+    "derived": {
+      "retained": "|RR|",
+      "lost": "|RL|",
+      "new_success": "|NR|",
+      "retained_fraction_of_initial": "|RR| / (|RR|+|RL|)  = |RR|/6",
+      "new_success_fraction_of_failed": "|NR| / (|NR|+|NN|) = |NR|/4"
+    },
+    "classification_rule": "per-item class computed by joining the 2026-12-12 receipt results[] (base=false/prog flag) against retest per-item outcome; item names are stable keys (h-rot180 ... h-invert2)",
+    "status": "SEPARATE diagnostic — never aggregated into the preregistered endpoint"
+  },
+
+  "immediate_arm_class_layout": {
+    "initially_solved_6": ["h-rot180", "h-fliplr", "h-shiftdown", "h-rot90", "h-swapc", "h-invert2"],
+    "initially_failed_4": ["h-scale2x (k2:train-mismatch)", "h-border (k2:syntax)", "h-invert (k2:syntax)", "h-border2 (k2:train-mismatch)"],
+    "denominator_resolution": "6 initially-successful tasks => retention increments of 1/6 (16.67%) only",
+    "threshold_discreteness": {
+      "5_retained": "83.33%",
+      "6_retained": "100%",
+      "implication": "the formal 90% and exploratory 85% thresholds CANNOT be distinguished at this item-level denominator: 5/6 = 83.33% fails BOTH, 6/6 = 100% passes BOTH — the thresholds collapse to the same decision at n=6. Preserved verbatim; a finer decision needs a larger holdout, not a reinterpreted threshold."
+    }
+  },
+
+  "construct_separation": {
+    "directive": "ART 09",
+    "distinguished_constructs": {
+      "repeated_problem_solving": "re-presenting the same examples — NOT retention evidence",
+      "fresh_program_synthesis": "new code generation at retest — may reflect reacquisition",
+      "reference_assisted_solving": "examples present during retest — confounds retention entirely",
+      "reacquisition": "re-learning from re-presented material — faster than first acquisition",
+      "retained_acquisition": "performance WITHOUT re-presented training material — the only construct 'RETAINED' may label",
+      "persistent_weight_adaptation": "measurable weight change — requires weight-level evidence (not provided by any current D1 instrument)"
+    },
+    "scorer_design_fact": "d1-retest-scorer.py RE-PRESENTS the original training pairs in its prompt (pairs = t['train'] examples). Its correct-task rate therefore measures REPEATED/REFERENCE-ASSISTED performance under a fresh-synthesis generation step.",
+    "implication": "an automated RETAINED verdict from this scorer is evidence of CONSTRUCT 'reference-assisted re-solve', NOT 'isolated retained acquisition'. The RETAINED label must not establish G04 (Art 17)."
+  }
+}

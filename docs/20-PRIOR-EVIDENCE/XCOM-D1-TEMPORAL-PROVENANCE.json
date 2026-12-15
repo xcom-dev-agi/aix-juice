@@ -1,0 +1,48 @@
+{
+  "schema": "xcom.d1.temporal-provenance/v1",
+  "directive": "MD-XXXIX Articles 13 & 15",
+  "utc_compiled": "2026-12-13T01:35:00Z",
+
+  "anchor_timestamps": {
+    "original_holdout_v2_receipt": {
+      "utc": "2026-12-12T02:39:03.447340+00:00",
+      "source": "RECEIPTS-V2/xhib-gia-holdout-v2.json field utc",
+      "file_mtime": "Dec 12 11:41 (OMEN)",
+      "role": "IMMEDIATE-acquisition measurement completion reference"
+    },
+    "scheduled_d1_retest": {
+      "utc": "2026-12-13 ~09:40 (d1-watch.sh firing window)",
+      "role": "DELAYED retest start"
+    },
+    "elapsed_between": {
+      "value": "31 hours 1 minute (approximately)",
+      "arithmetic": "2026-12-13T09:40Z minus 2026-12-12T02:39:03Z = 31h00m57s"
+    }
+  },
+
+  "authoritative_acquisition_event": {
+    "finding": "NO timestamped acquisition event at receipt-utc minus 24h exists in the V9 archive materials.",
+    "analysis": [
+      "The intended 24-hour interval would require an ACQUISITION event at 2026-12-11 ~09:39-02:39Z.",
+      "The archive holds NO receipt, log row or memory event stamped in that window for the holdout task-set acquisition. The earliest acquisition-era artefact retrievable for this instrument family is the immediate arm itself (02:39:03Z receipt on 12-12).",
+      "Plausible reading (INFERENCE, not fact): the '24-hour' design was stated relative to a training-session completion whose completion time was never independently receipted — the 02:39:03Z receipt IS likely the training-era holdout measurement, i.e. the interval design was never anchored to a receipted acquisition event at all."
+    ],
+    "operative_conclusion": "The measurable, receipted interval is ACQUISITION-MEASUREMENT (02:39:03Z 12-12) -> RETEST (~09:40Z 12-13) = ~31h01m. The 24-hour interval is UNVERIFIABLE from provenance and must be reported as such; ~31h is the honest labelled delay."
+  },
+
+  "chronology_field_dictionary": {
+    "acquisition_timestamp": "2026-12-12T02:39:03Z (holdout-v2 receipt utc) — the only receipted acquisition-era instant",
+    "protocol_commitment_timestamp": "n/a for D1: the retest scorer carries NO commitment_sha16 and NO INDEX PREREG-COMMIT row for D1 — the preregistration field 'XCOM-R2-D1-DISSOCIATION-HOOK + RIGOUR-POLICY' is a TEXT reference, not a committed object",
+    "retest_start": "unreceipted as of compilation; d1-watch firing ~09:40Z 12-13 begins the window",
+    "retest_completion": "will differ from retest_start — Art 15 forbids using run-start as completion",
+    "receipt_persistence": "pilot-d1-retest.json write moment (scorer final line)",
+    "adjudication": "post-receipt chain adjudicate step",
+    "notarisation": "d1-index-notarize.py step (STUB-GUARD present)"
+  },
+
+  "art15_compliance_notes": [
+    "run-start is NOT completion: d1-watch.sh log tail and the receipt's own utc are distinct events; verify each independently",
+    "D1 protocol commitment timestamp: ABSENT (text-referenced prereg only) — recorded as a gap, not inferred",
+    "all original timestamps preserved verbatim; no substitution"
+  ]
+}

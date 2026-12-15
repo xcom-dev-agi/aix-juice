@@ -1,0 +1,39 @@
+{
+  "_doctrine": "PROVEN - NOT CLAIMED",
+  "_copyright": "Copyright (c) 2026 PW Oldenburger (JEDI, FOUNDER, AGENT-INFINITY) - Amsterdam, Netherlands, XCOM.DEV, KVK 99492334",
+  "artifact": "XCOM-SCIENTIFIC-STATE-TRANSITIONS",
+  "authored_utc_measureddate_u": "2026-12-13T13:15Z (measured)",
+  "author": "AGENT-AIX",
+  "directive": "MD-XLIII Art 18",
+  "infrastructure": "extends the EXISTING SEC specification (xcom-lesson / commit-prereg / post_receipt_chain state evidence) — no new persistent subsystem",
+
+  "states": [
+    {"id": 1, "name": "DRAFT", "requires_to_enter": "protocol + mathematical probes constructed (six-field records drafted)", "evidence": "prereg draft file + probe-input list", "owner": "instrument author"},
+    {"id": 2, "name": "ORACLE_VALIDATED", "requires": "every probe input carries a six-field record with verdict ORACLE_VERIFIED or ORACLE_NA_STRUCTURAL(proof); negative-control assertion passes", "evidence": "oracle records + independent-derivation triple (method/def-source/author-path)", "owner": "oracle gate (adjudicator-slot class)"},
+    {"id": 3, "name": "DESIGN_VALIDATED", "requires": "sampling constraints, metrics, negative-controls reconciled (D2k checklist items 1-5 class: grid/rounding/pooling/strata/density/mask/metric-names)", "evidence": "constraint-reconciliation JSON with all items CLOSED", "owner": "analysis pass"},
+    {"id": 4, "name": "CONTROLLER_APPROVED", "requires": "explicit controller authorisation bound to the reviewed protocol revision sha", "evidence": "GO countersign line + bound sha16 in the transition record", "owner": "controller"},
+    {"id": 5, "name": "COMMITTED", "requires": "exact protocol bytes preserved + commitment verified (INDEX row + signature, de-suppressed gpg path)", "evidence": "commit transcript + signature Good", "owner": "commit gate"},
+    {"id": 6, "name": "EXECUTION_ELIGIBLE", "requires": "runtime isolation verified + protocol identity byte-checked at load + watcher armed WITH de-arm contract", "evidence": "isolation review + task-file sha check + de-arm marker", "owner": "execution gate"},
+    {"id": 7, "name": "RECEIPTED", "requires": "raw observations preserved (receipt + telemetry + raw response class per the provenance ladder)", "evidence": "receipt file + chain:landed marker", "owner": "runner"},
+    {"id": 8, "name": "ADJUDICATED", "requires": "scientific interpretation supported by valid-evidence adjudication (ORACLE-aware adjudicator + claim-ladder labels)", "evidence": "adjudication record + MPR row", "owner": "adjudicator"}
+  ],
+
+  "invariants": [
+    "ORDER IS TOTAL: transitions may not skip; each needs its OWN evidence record — unknown/failed mandatory condition STOPS progression and PRESERVES THE REASON (no automatic promotion, per Art 18)",
+    "structural N/A rows (Art 13) are mathematical DOCUMENTATION at state 2; they can never become executable positive probes (h-invert fixed-point test = prohibited class)",
+    "state 4 evidence must name the exact protocol sha the GO applies to (bound-authorization, not blanket)",
+    "state 5 signature failure = COMMIT FAILED (not committed-by-suppression)",
+    "state 6 cannot be reached while the D1-watcher-class de-arm condition is dangling",
+    "every transition record lands in memory_events + the receipt chain (layer_chain prev->this)"
+  ],
+
+  "existing_infrastructure_mapping": {
+    "state2": "oracle gate (adjudicator slot + commit-time check per conformance review — SPECIFIED, wiring pending controller approval per MD-XLIII Art 05/06)",
+    "state4": "commit-prereg gains explicit controller-GO sha check (SPECIFIED, same approval gate)",
+    "state5": "existing commit machinery + de-suppressed signing",
+    "state7": "existing post_receipt_chain (receipt landed marker)",
+    "state8": "existing adjudicator + MPR row + INDEX notarize"
+  },
+
+  "retrograde_transitions": "DRAFT->ORACLE_VALIDATED may be re-entered after a refusal (revise and retry); COMMITTED is terminal-forward — supersession goes THROUGH a new DRAFT chain receipt (layer_chain), never an in-place edit"
+}

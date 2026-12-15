@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  If you use the XCOM Receipt Standard to structure or audit evidence packs, please cite it
+  using this metadata.
+title: XCOM Receipt Standard — A Machine-Enforceable Evidence Receipt Format
+authors:
+  - family-names: Oldenburger
+    given-names: Peter W.
+    orcid: https://orcid.org/0009-0001-9810-2413
+version: 1.0.0
+date-released: 2026-12-15
+license: CC-BY-4.0
+keywords:
+  - reproducibility
+  - evidence
+  - receipts
+  - provenance
+  - auditing
+abstract: >-
+  A fill-in receipt template and append-only index-row contract binding every substantive
+  claim to a measurement, a timestamp, a sha16 provenance hash and a notarized index row.
+  Designed for independent verification of AI-research evidence packs.

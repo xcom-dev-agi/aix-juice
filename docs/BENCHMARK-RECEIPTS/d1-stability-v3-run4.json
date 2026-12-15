@@ -1,0 +1,108 @@
+{
+ "schema": "xcom.d1.retest-v3/v1",
+ "phase": "D1-retest-v3 (offline-equivalent instrument, MD-XXXIX Art 07 option c)",
+ "status_note": "DRAFT-instrument run under explicit controller GO per Art 07 decision (record the GO reference here at fire time: ______)",
+ "utc_run_start": "2026-12-14T00:14:42.261803+00:00",
+ "utc_run_complete": "2026-12-14T00:14:42.261818+00:00",
+ "model": "qwen3.5:9b-q4_K_M",
+ "model_digest_line": "digest-line-unparsed",
+ "task_digest": "814706fa23fa6ed77deaa202ee5a92237efe8fedcc6279daa854fa5dcc0eed63",
+ "attempt_policy": "single-shot (1 generation per task; no retry)",
+ "inference_params": {
+  "num_predict": 400,
+  "think": false,
+  "timeout_s": 300
+ },
+ "grading": "deterministic grid equality; NO exec/eval anywhere in this instrument",
+ "immediate_denominator": 6,
+ "retest_correct_retained_only": 3,
+ "retest_all_solved_incl_new": 4,
+ "retention_ratio": 0.5,
+ "verdict_aggregate": "NOT-RETAINED-ratio 0.50 < 0.85",
+ "art11_transition_matrix": {
+  "RR_retained": [
+   "h-shiftdown",
+   "h-rot90",
+   "h-swapc"
+  ],
+  "RL_lost": [
+   "h-rot180",
+   "h-fliplr",
+   "h-invert2"
+  ],
+  "NR_new_success": [
+   "h-scale2x"
+  ],
+  "NN_persistent_fail": [
+   "h-border",
+   "h-invert",
+   "h-border2"
+  ],
+  "R_item": 0.5,
+  "L_item": 0.5,
+  "note": "SEPARATE diagnostic per Art 11 \u2014 never substituted for the aggregate ratio; NR is NOT evidence of persistent acquisition (Art 09)"
+ },
+ "results_doc_interval": {
+  "acquisition_reference_utc": "2026-12-12T02:39:03.447340+00:00",
+  "retest_start_utc": "2026-12-14T00:14:42.261803+00:00",
+  "retest_complete_utc": "2026-12-14T00:14:42.261818+00:00",
+  "elapsed_declared": {
+   "run_duration_min": 0.0,
+   "since_acquisition_hours": 45.594
+  },
+  "interval_note": "acquisition_ref is the receipted holdout-v2 measurement receipt (02:39:03Z); the runner's own ACQ=09:40Z code anchor is UNRECEIPTED (Art 13)"
+ },
+ "construct_label": "reference-assisted re-solve (train pairs re-presented)",
+ "results": [
+  {
+   "task": "h-rot180",
+   "solved": false,
+   "pred_preview": "[[7, 8], [6, 9]]"
+  },
+  {
+   "task": "h-fliplr",
+   "solved": false,
+   "pred_preview": "[[1, 0], [3, 1]]"
+  },
+  {
+   "task": "h-scale2x",
+   "solved": true,
+   "pred_preview": "[[0, 0, 5, 5], [0, 0, 5, 5]]"
+  },
+  {
+   "task": "h-border",
+   "solved": false,
+   "pred_preview": "[[7, 7, 7, 5], [7, 7, 6, 7], [7, 7, 7, 7]]"
+  },
+  {
+   "task": "h-invert",
+   "solved": false,
+   "pred_preview": "[[1, 5], [7, 4]]"
+  },
+  {
+   "task": "h-shiftdown",
+   "solved": true,
+   "pred_preview": "[[0, 1], [9, 9]]"
+  },
+  {
+   "task": "h-rot90",
+   "solved": true,
+   "pred_preview": "[[9, 1], [3, 5]]"
+  },
+  {
+   "task": "h-swapc",
+   "solved": true,
+   "pred_preview": "[[1, 0], [0, 1]]"
+  },
+  {
+   "task": "h-border2",
+   "solved": false,
+   "pred_preview": "[[8, 8, 8], [8, 9, 8], [8, 8, 8]]"
+  },
+  {
+   "task": "h-invert2",
+   "solved": false,
+   "pred_preview": "[[0, 0], [2, 1]]"
+  }
+ ]
+}
